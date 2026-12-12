@@ -1,0 +1,18 @@
+{
+  "name": "myspace-online",
+  "version": "1.0.0",
+  "description": "Réplica de MySpace con cuentas reales, perfiles editables y datos en PostgreSQL.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node test/api.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "pg": "^8.11.3"
+  },
+  "license": "MIT"
+}
