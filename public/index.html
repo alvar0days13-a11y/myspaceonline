@@ -602,30 +602,7 @@ else if(a==="grpren"){const g=gOf(curPeer),n=$("#gren").value.trim();if(g&&n)awa
 else if(a==="grpleave"){const g=gOf(curPeer);if(!g)return;const mem=g.members.filter(x=>x!==uid);if(!mem.length)await gDel(g);else await gUpd(g,{members:mem,owner:g.owner===uid?mem[0]:g.owner});msgTo=""}
 else if(a==="grpdel"){const g=gOf(curPeer);if(g&&g.owner===uid)await gDel(g)}
 }catch(x){toast(x)}});
-Object.assign(THN,{capilla:"Capilla emo",vitral:"Vitral",angel:"Ángel 2004",rosario:"Rosario rosa",scene:"Cruz scene",catedral:"Catedral gótica",colegio:"Colegio de uniforme",rosamistica:"Rosa mística",cruzneon:"Cruz neón"});
-const REL=["capilla","vitral","angel","rosario","scene","catedral","colegio","rosamistica","cruzneon"];
-mkT("capilla",["#120808","#3a0d12","#f3e6e6","#ff5a6e","#1c0f10","#8b1a2b","#4a1d2e","cross","candles","Georgia","oro"],{bd:"dashed"});
-mkT("vitral",["#1b1040","#7a2a8c","#fff3e0","#ffd166","#241650","#c0392b","#2c6bb5","vitral","stars","Georgia","vitral"],{rad:"6"});
-mkT("angel",["#dcecff","#ffffff","#2b3a55","#4a6fd0","#ffffff","#9ec5f0","#cfd8ea","angels","angels","Comic Sans MS","glass"],{rad:"14"});
-mkT("rosario",["#ffd0e4","#fff0f7","#5a1a3a","#c2185b","#fff6fa","#e0679a","#b0568a","bhearts","roses","Georgia","chicle","135deg"],{rad:"12",cur:"heart"});
-mkT("scene",["#0d0d0d","#2a0a33","#ffffff","#00f0ff","#161616","#ff2bd6","#39ff14","stripes","crosses","Trebuchet MS","neon"],{bd:"dashed"});
-mkT("catedral",["#2a2a30","#4a4a55","#ece6d8","#e0b84a","#33333a","#b08d2a","#6b2230","arches","candles","Georgia","oro"]);
-mkT("colegio",["#f5efe2","#ffffff","#3a2e1f","#8a5a12","#fffaf0","#c9a227","#8c3b3b","plaid","doves","Georgia","classic","to bottom"],{rad:"4"});
-mkT("rosamistica",["#3b0a14","#7a1426","#ffe9ec","#ff8fa3","#4a111c","#b3203a","#6f1d2f","roses","roses","Georgia","madera"]);
-mkT("cruzneon",["#050510","#1a0840","#eaeaff","#7cf3ff","#0c0c24","#7c4dff","#00e5ff","cross","stars","Courier New","neon"]);
-Object.assign(PATX,{cross:tile("✝️"),candles:tile("🕯️"),roses:tile("🌹"),angels:tile("😇"),doves:tile("🕊️"),church:tile("⛪"),bhearts:tile("🖤"),vitral:c=>`linear-gradient(#000b 3px,transparent 3px) 0 0/48px 48px,linear-gradient(90deg,#000b 3px,transparent 3px) 0 0/48px 48px,conic-gradient(#c0392b88 0 25%,#2c6bb588 0 50%,#ffd16688 0 75%,#2e8b5788 0) 0 0/48px 48px,${c}`,arches:c=>`radial-gradient(40px 60px at 50% 100%,transparent 60%,#0004 61% 67%,transparent 68%) 0 0/80px 60px,${c}`});
-Object.assign(PATN,{cross:"Cruces",candles:"Velas",roses:"Rosas",angels:"Angelitos",doves:"Palomas",church:"Iglesias",bhearts:"Corazones negros",vitral:"Vitral",arches:"Arcos góticos"});
-$("#tpat").innerHTML=opt(PATN);
-Object.assign(EFX,{candles:"🕯 Velas",angels:"😇 Angelitos",doves:"🕊 Palomas",crosses:"✝ Cruces",roses:"🌹 Rosas"});
-Object.assign(SYM,{candles:"🕯️",angels:"😇",doves:"🕊️",crosses:"✝️",roses:"🌹"});
-$("#teff").innerHTML=opt(EFX);
-Object.assign(SK,{vitral:"--pbg:linear-gradient(135deg,#7a2a8c,#2c6bb5,#c0392b);--pfg:#fff;--pdisp:rgba(0,0,0,.5);--pdfg:#ffd166;--pbtn:rgba(255,255,255,.25);--pbd:#ffd166;--psh:0 0 10px #ffd16688",oro:"--pbg:linear-gradient(#e8c766,#a8842b);--pfg:#2b1c00;--pdisp:#2b1c00;--pdfg:#ffe9a8;--pbtn:#f3d98a;--pbd:#6b4e0a;--psh:none"});
-document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"#player.sk-vitral{"+SK.vitral+"}#player.sk-oro{"+SK.oro+"}"}));
-$("#tplsk").insertAdjacentHTML("beforeend",'<option value="vitral">Vitral</option><option value="oro">Oro</option>');
-["✝️","🕯️","😇","🕊️","⛪","🖤","🌹"].forEach(x=>{STK.f.push(x);STK.m.push(x);STK.o.push(x)});
-["Banda emo favorita","Nick de MSN","Mi santo favorito"].forEach(k=>["f","m","o"].forEach(g=>CHIPS[g].push(k)));
-buildPre=function(){const g=(P[uid]&&P[uid].gender)||"o",s=SUG[g],o=k=>`<option value="${k}">${THN[k]}</option>`;
-$("#tpre").innerHTML=`<option value="">— elegir un tema —</option><optgroup label="Sugeridos para ti">${s.map(o).join("")}</optgroup><optgroup label="✝ Aesthetic católico + 2004">${REL.map(o).join("")}</optgroup><optgroup label="Más temas">${Object.keys(THN).filter(k=>!s.includes(k)&&!REL.includes(k)).map(o).join("")}</optgroup>`};
+["Banda emo favorita","Nick de MSN"].forEach(k=>["f","m","o"].forEach(g=>CHIPS[g].push(k)));
 document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"#panel{color:#111}#panel label,#panel b{color:#111}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #panel,:root:not([data-theme=light]) #panel label,:root:not([data-theme=light]) #panel b{color:#eee}}"}));
 document.addEventListener("click",async e=>{const t=e.target.closest('[data-a="unfriend"]');if(!t)return;const id=t.dataset.id,f=(P[uid].friends||[]);if(!f.includes(id))return;
 try{await up({friends:f.filter(x=>x!==id)});toast("Eliminaste a "+nm(id)+" de tus amigos. Puedes volver a agregarlo cuando quieras.")}catch(x){toast(x)}});
