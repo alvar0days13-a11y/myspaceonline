@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MySpace · un lugar para amigos</title>
+<style>
+:root{--ink:#000;--link:#0033cc;--bar:#6699cc;--bar2:#003399;--box:#fff;--head:#ff9933;--line:#6699cc;--ui:#f2f2f2;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ui:#222}}
+:root[data-theme="dark"]{--ui:#222}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:var(--ink);font:12px/1.4 Verdana,Arial,sans-serif}
+a,.lk{color:var(--link);cursor:pointer;text-decoration:underline}
+.top{background:var(--bar2);color:#fff;padding:6px 10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.logo{font:italic bold 22px Georgia,serif;letter-spacing:-1px}.logo b{color:#ff9933}
+.nav{background:var(--bar);padding:3px 6px;display:flex;flex-wrap:wrap;gap:2px}
+.nav button{font:bold 11px Verdana;border:0;background:transparent;color:#fff;padding:4px 8px;cursor:pointer}
+.nav button.on{background:#fff;color:var(--bar2)}
+.wrap{max-width:900px;margin:10px auto;padding:0 8px}
+#main{contain:paint}
+.cols{display:flex;gap:12px;flex-wrap:wrap}.l{flex:0 0 300px;max-width:100%}.r{flex:1;min-width:280px}
+.box{background:color-mix(in srgb,var(--box) var(--op,100%),transparent);border:1px var(--bd,solid) var(--line);margin-bottom:12px;border-radius:var(--rad,0);overflow:hidden}
+#fx{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:5}#fx span{position:absolute;top:-30px;animation:fall linear infinite}@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#fx{display:none}}
+.box h3{margin:0;padding:2px 6px;background:var(--head);color:var(--htx,#fff);font-size:12px}
+.in{padding:6px}
+h1{font:bold 18px Verdana;margin:0 0 4px}
+.pic{width:100%;max-width:280px;aspect-ratio:1;background:#ccc center/cover;border:1px solid #000;display:flex;align-items:center;justify-content:center;margin:4px 0}
+table{border-collapse:collapse;width:100%}td{padding:2px 4px;vertical-align:top;border-bottom:1px dotted var(--line)}td:first-child{font-weight:bold;width:38%}
+.on2{color:#0a0;font-weight:bold}
+.t8,.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center}
+.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.f{position:relative;font-size:11px}
+.av{aspect-ratio:1;background:#bbb center/cover;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff}
+.cm{display:flex;gap:8px;border-bottom:1px dotted var(--line);padding:6px 0}.cm .av{width:50px;height:50px;font-size:16px;flex:none}
+.ph{width:100%;aspect-ratio:1;object-fit:cover;border:2px solid #fff;outline:1px solid var(--line);cursor:pointer}
+.mq{background:#000;color:#0f0;padding:2px;font-family:monospace}
+.blink{animation:b 1s steps(2) infinite}@keyframes b{50%{visibility:hidden}}
+.x,.ed-only,.mv{display:none;cursor:pointer;color:red}.edit .x,.edit .ed-only{display:inline}
+.mv{position:absolute;top:0;left:0;background:#fff;border:1px solid #000;color:#000;font-size:10px;padding:0 3px}.edit .mv{display:block}
+[contenteditable=true]{outline:1px dashed red;min-height:1em;background:rgba(255,255,0,.15)}
+input,textarea,select{font:11px Verdana;max-width:100%}
+button.b,#panel button{font:bold 11px Verdana;padding:4px 8px;border:2px outset #ccc;background:#ddd;color:#000;cursor:pointer}
+#panel{display:none;position:fixed;right:8px;bottom:calc(48px + env(safe-area-inset-bottom,0px));width:280px;max-width:calc(100% - 16px);max-height:65vh;overflow:auto;background:var(--ui);color:var(--ink);border:2px solid #000;padding:8px;z-index:20;font-size:11px}
+#panel.open{display:block}#panel label{display:block;margin:4px 0 1px;font-weight:bold}#panel input,#panel select,#panel textarea{width:100%}#panel input[type=color]{height:24px;padding:0}
+#fab{position:fixed;right:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));z-index:21;display:flex;gap:4px}
+#toast{position:fixed;left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));background:#c00;color:#fff;padding:4px 8px;z-index:30;display:none}
+#big{display:none;position:fixed;inset:0;background:#000d;z-index:40;align-items:center;justify-content:center}#big img{max-width:95%;max-height:90%}
+.foot{text-align:center;font-size:10px;padding:10px}
+.pad{padding-bottom:120px}
+.page{max-width:860px;margin:0 auto;background:var(--box);box-shadow:0 0 14px #0005}
+.page .wrap{max-width:none;margin:0;padding:10px 10px 120px}
+.top{background:#5fb7a9;padding:8px 12px}.top .logo{font:bold 26px Arial,sans-serif;letter-spacing:0}.top .logo b{color:#fff}
+.srch{background:#5fb7a9;text-align:center;padding:0 0 10px}
+.nav{background:#c8449f;justify-content:center;padding:4px}.nav button{font:bold 11px Arial;padding:2px 9px;border-left:1px solid #fff8}.nav button:first-child{border:0}.nav button.on{background:transparent;color:#fff;text-decoration:underline}
+.box h3{font:bold 17px "Segoe Print","Comic Sans MS",cursive;padding:8px 12px;background:var(--hov,var(--hc,var(--head)))}
+.box .in{border:2px dashed var(--hov,var(--hc,var(--line)));margin:6px}
+.c-pu{--hc:#9a6fd8}.c-or{--hc:#e0872c}.c-ye{--hc:#c9c53a}.c-pk{--hc:#e34ea5}
+.sc{font:24px "Segoe Print","Comic Sans MS",cursive;color:var(--nc,#2a3fd0)}
+.ban{background:linear-gradient(135deg,#6a3fc4,#b46ae6);color:#fff;font:italic 34px "Brush Script MT","Segoe Script",cursive;padding:14px;text-align:center;text-shadow:0 0 6px #ff9be0;border:1px solid #fff}
+.ct{border:2px dashed #e34ea5;padding:3px;margin:8px 0}.ct .row{display:flex;justify-content:space-between;padding:1px 8px;font:bold 20px Impact,"Arial Black",sans-serif;color:#d63aa5;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff}.ct .row span{cursor:pointer}.ct .row:nth-child(4n+1){background:#f9d3e6}.ct .row:nth-child(4n+2){background:#fdeaf3}.ct .row:nth-child(4n+3){background:#dcd3f5}.ct .row:nth-child(4n+4){background:#d3f0e4}
+.it td:first-child{background:#c9523f;color:#fff;font-weight:bold;width:34%}.it td{border-bottom:3px solid var(--box)}
+.fs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.cmr{display:grid;grid-template-columns:110px 1fr;border:2px dashed #e34ea5;margin-bottom:6px}.cmr .av{width:80px;height:80px;margin:4px auto 0;font-size:24px}
+#player{display:none;position:fixed;left:8px;bottom:calc(46px + env(safe-area-inset-bottom,0px));z-index:19;background:linear-gradient(#f0f0f0,#b8b8b8);color:#000;border:1px solid #777;border-radius:4px;padding:6px;font:11px Arial,sans-serif;max-width:calc(100% - 16px)}#player #pt{background:#000;color:#fff;padding:3px 6px;display:block;margin-top:4px}
+#player audio{height:28px;max-width:100%;display:block;margin-top:3px}#player button{font-size:11px;cursor:pointer}
+</style>
+<style id="usercss"></style>
+</head>
+<body>
+<div class="page"><div class="top"><span class="logo"><b>my</b>space<small style="font-size:12px">.com</small><br><small style="font-size:10px;font-weight:normal">un lugar para amigos</small></span><span id="me" style="margin-left:auto;font-size:11px"></span></div>
+<div class="srch"><input id="sq" size="28" placeholder="Buscar usuarios" aria-label="Buscar"> <button type="button" data-a="search">Buscar</button><br><span style="font-size:11px;color:#fff"><button type="button" id="out">🔒 Salir</button></span></div>
+<div class="nav" id="nav">
+<button data-tab="home">Inicio</button><button data-tab="movies">Películas</button><button data-tab="music">Música</button><button data-tab="photos">Fotos</button><button data-tab="blog">Blog</button><button data-tab="people">Amigos</button><button data-tab="rank">Ránking</button><button data-tab="mail">Mensajes</button><button data-tab="invite">Invitar</button></div>
+<div class="wrap pad"><div id="main">Cargando…</div>
+<div class="foot">©2003–2026 MySpace.com · Réplica de fans, sin afiliación con ningún MySpace real.</div></div></div>
+<div id="panel">
+<b>🎨 Personalizar mi perfil</b>
+<label>Perfil para</label><select id="tgen"><option value="f">Mujer</option><option value="m">Hombre</option><option value="o">Otro / prefiero no decir</option></select><label>Sello junto a mi nombre</label><select id="tstk"></select>
+<label>Temas rápidos</label><select id="tpre"><option value="">— elegir un tema —</option><option value="pastel">Lunares pastel (2008)</option><option value="emo">Emo negro y rosa</option><option value="ocean">Océano</option><option value="sunset">Atardecer</option><option value="hacker">Hacker verde</option><option value="gum">Chicle</option><option value="forest">Bosque</option></select>
+<label>Color de fondo 1</label><input type="color" id="tbg"><label>Color de fondo 2 (degradado)</label><input type="color" id="tbg2"><label>Dirección del degradado</label><select id="tdir"><option value="none">Sin degradado</option><option value="to bottom">Vertical ↓</option><option value="to right">Horizontal →</option><option value="135deg">Diagonal ↘</option><option value="45deg">Diagonal ↗</option><option value="radial">Circular</option></select><label>Patrón</label><select id="tpat"><option value="none">Liso</option><option value="dots">Puntos</option><option value="stripes">Rayas</option><option value="check">Cuadros</option><option value="grad">Degradado</option><option value="polka">Lunares pastel</option></select>
+<label>Texto</label><input type="color" id="tink"><label>Enlaces</label><input type="color" id="tlink"><label>Cajas</label><input type="color" id="tbox"><label>Títulos</label><input type="color" id="thead">
+<label>Fuente</label><select id="tfont"><option>Verdana</option><option>Comic Sans MS</option><option>Georgia</option><option>Courier New</option><option>Impact</option><option>Times New Roman</option><option>Trebuchet MS</option><option>Lucida Console</option><option>Brush Script MT</option><option>Arial Black</option><option>Comic Sans MS</option></select>
+<label>Color del texto de títulos</label><input type="color" id="thtx"><label>Efecto de texto</label><select id="tglow"><option value="none">Ninguno</option><option value="glow">Brillo</option><option value="shadow">Sombra</option></select>
+<label>Esquinas redondeadas</label><input type="range" id="trad" min="0" max="24">
+<label>Efecto cayendo</label><select id="teff"><option value="none">Ninguno</option><option value="snow">❄ Nieve</option><option value="stars">✨ Estrellas</option><option value="hearts">💖 Corazones</option><option value="petals">🌸 Pétalos</option><option value="notes">🎵 Notas</option></select>
+<label>Cursor</label><select id="tcur"><option value="none">Normal</option><option value="star">✨</option><option value="heart">💖</option><option value="guitar">🎸</option><option value="skull">💀</option></select>
+<hr><b>🎨 Colores de secciones</b>
+<label>Color del nombre</label><input type="color" id="tnm">
+<label>Banners «sobre mí» / «me gustaría conocer a» (inicio)</label><input type="color" id="tb1">
+<label>Banners (final del degradado)</label><input type="color" id="tb2">
+<label>Encabezado de Blurbs (sobre mí / conocer a)</label><input type="color" id="tsbl">
+<label>Encabezado Espacio de amigos</label><input type="color" id="tsfr">
+<label>Encabezado Comentarios</label><input type="color" id="tsco">
+<label>Encabezado Intereses, Detalles y Fotos</label><input type="color" id="tsin">
+<label>Caja de contacto: borde</label><input type="color" id="tctb">
+<label>Caja de contacto: texto (EMAIL, FWD…)</label><input type="color" id="tctt">
+<label>Caja de contacto: franja A</label><input type="color" id="tcba">
+<label>Caja de contacto: franja B</label><input type="color" id="tcbb">
+<p><button type="button" data-a="rstc">Restablecer estos colores</button></p><hr>
+<b>🧩 Toda la página</b>
+<label>Barra superior</label><input type="color" id="tbar">
+<label>Barra de navegación</label><input type="color" id="tnav">
+<label>Etiquetas de Intereses/Detalles</label><input type="color" id="tit">
+<label>Marquesina: fondo</label><input type="color" id="tmqb"><label>Marquesina: texto</label><input type="color" id="tmqf">
+<label>Botones</label><input type="color" id="tbtn"><hr>
+<b>🎵 Reproductor</b>
+<label>Estilo</label><select id="tplsk"><option value="classic">Clásico gris</option><option value="neon">Neón</option><option value="chicle">Chicle</option><option value="glass">Cristal</option><option value="retro">Retro verde</option><option value="madera">Madera</option></select>
+<label>Colores</label><select id="tplmode"><option value="skin">Los del estilo</option><option value="custom">Personalizados</option></select>
+<label>Fondo</label><input type="color" id="tplbg"><label>Pantalla</label><input type="color" id="tpldisp"><label>Texto de la pantalla</label><input type="color" id="tpldfg"><label>Botones</label><input type="color" id="tplbtn">
+<label>Posición</label><select id="tplpos"><option value="left">Izquierda</option><option value="center">Centro</option><option value="right">Derecha</option></select>
+<label>Tamaño</label><select id="tplsize"><option value="compact">Compacto</option><option value="normal">Normal</option><option value="big">Grande</option></select>
+<label>Repetir</label><select id="tpllp"><option value="all">Toda la lista</option><option value="one">Una canción</option><option value="off">No repetir</option></select>
+<label>Aleatorio</label><select id="tplsh"><option value="0">No</option><option value="1">Sí</option></select>
+<label>Volumen inicial</label><input type="range" id="tplvol" min="0" max="100">
+<label>Empezar minimizado</label><select id="tplmin"><option value="0">No</option><option value="1">Sí</option></select><hr>
+<label>Marquesina</label><input id="tmq" maxlength="120">
+<label>Imagen de fondo</label><button type="button" data-a="bgup">Subir imagen</button> <button type="button" data-a="bgrm">Quitar</button>
+<label>Modo del fondo</label><select id="tbgm"><option value="cover">Cubrir pantalla (fijo)</option><option value="tile">Mosaico</option></select>
+<label>Transparencia de cajas</label><input type="range" id="top" min="0" max="100">
+<label>Borde de cajas</label><select id="tbd"><option value="solid">Sólido</option><option value="dashed">Guiones</option><option value="dotted">Puntos</option><option value="double">Doble</option><option value="ridge">Relieve</option></select>
+<label>Tamaño de letra</label><input type="range" id="tfs" min="10" max="18">
+<label>Mi música (hasta 8 canciones, 12 MB c/u)</label><div id="tl"></div><button type="button" data-a="musup">➕ Subir canción</button>
+<label>Color del nombre (sobre la foto)</label><input type="color" id="tnc">
+<label>Colores por sección</label><select id="tsec"><option value="blurbs">Caja «Blurbs» (encabezado)</option><option value="about">Sobre mí</option><option value="meet">Me gustaría conocer a</option><option value="ct">Contacto (EMAIL, FWD… y URL)</option><option value="int">Intereses</option><option value="det">Detalles</option><option value="fr">Espacio de amigos</option><option value="ph">Fotos</option><option value="cm">Comentarios</option></select>
+<label>Encabezado / borde / banner</label><input type="color" id="tsh"><label>Fondo</label><input type="color" id="tsb"><label>Texto</label><input type="color" id="tst"><p><button type="button" id="tsr">Restablecer esta sección</button></p>
+<label>CSS personalizado</label><textarea id="tcss" rows="5" placeholder=".box{border:3px dashed hotpink}"></textarea>
+</div>
+<div id="fx"></div><div id="player"></div><div id="fab"></div><div id="toast"></div><div id="big"><img alt=""></div>
+<input type="file" id="file" accept="image/*" hidden>
+<script>
+/* Capa de red: reemplaza la base de datos local por el servidor.
+   Mantiene la misma interfaz (db.doc / db.collection / onSnapshot) que usa el resto de la página. */
+(function(){
+let lost=false;
+function sessionLost(){if(lost)return;lost=true;location.reload()}
+async function api(method,path,body){
+  const o={method,credentials:"same-origin",headers:{"x-ms":"1"}};
+  if(body!==undefined){o.headers["content-type"]="application/json";o.body=JSON.stringify(body)}
+  let r;try{r=await fetch(path,o)}catch(e){throw new Error("Sin conexión con el servidor")}
+  let data=null;try{data=await r.json()}catch(e){}
+  if(!r.ok){
+    if(r.status===401&&window.__me&&window.__me.uid&&path!=="/api/login")sessionLost();
+    throw new Error((data&&data.error)||("Error "+r.status))
+  }
+  return data
+}
+window.__api=api;
+window.__me=null;
+const cache={},etags={},subs={},inflight={};
+const snap=c=>({docs:(cache[c]||[]).map(d=>({id:d.id,exists:true,data:()=>JSON.parse(JSON.stringify(d.data))}))});
+const notify=c=>(subs[c]||[]).forEach(f=>{try{f()}catch(e){console.error(e)}});
+function pull(c){
+  if(!window.__me||!window.__me.uid)return Promise.resolve();
+  if(inflight[c])return inflight[c];
+  inflight[c]=(async()=>{
+    try{
+      const h={"x-ms":"1"};if(etags[c])h["if-none-match"]=etags[c];
+      const r=await fetch("/api/col/"+c,{credentials:"same-origin",headers:h,cache:"no-store"});
+      if(r.status===304)return;
+      if(r.status===401){sessionLost();return}
+      if(!r.ok)return;
+      const arr=await r.json();etags[c]=r.headers.get("etag")||"";cache[c]=arr;notify(c)
+    }catch(e){}finally{delete inflight[c]}
+  })();
+  return inflight[c]
+}
+async function refresh(c){if(inflight[c])await inflight[c];await pull(c)}
+setInterval(()=>{if(!document.hidden)Object.keys(subs).forEach(pull)},4000);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)Object.keys(subs).forEach(pull)});
+const dref=p=>{
+  const i=p.indexOf("/"),c=p.slice(0,i),id=p.slice(i+1);
+  const put=async d=>{await api("PUT","/api/doc/"+c+"/"+id,{data:d});await refresh(c);if(c==="groups")await refresh("msgs");return{}};
+  return{
+    get:async()=>{const d=(cache[c]||[]).find(x=>x.id===id);return{exists:!!d,data:()=>d&&JSON.parse(JSON.stringify(d.data))}},
+    set:put,update:put,
+    delete:async()=>{await api("DELETE","/api/doc/"+c+"/"+id);await refresh(c);if(c==="groups")await refresh("msgs");return{}}
+  }
+};
+const db={
+  doc:p=>dref(p),
+  collection:c=>({
+    doc:id=>dref(c+"/"+id),
+    onSnapshot:cb=>{const f=()=>cb(snap(c));(subs[c]=subs[c]||[]).push(f);if(cache[c])setTimeout(f,0);pull(c);return()=>{subs[c]=(subs[c]||[]).filter(x=>x!==f)}}
+  })
+};
+const TYPES={mp3:"audio/mpeg",m4a:"audio/mp4",aac:"audio/aac",ogg:"audio/ogg",oga:"audio/ogg",wav:"audio/wav",flac:"audio/flac",opus:"audio/ogg",png:"image/png",jpg:"image/jpeg",jpeg:"image/jpeg",gif:"image/gif",webp:"image/webp"};
+const assets={
+  upload:async f=>{
+    const ext=(f.name.split(".").pop()||"").toLowerCase(),type=f.type||TYPES[ext]||"application/octet-stream";
+    let r;try{r=await fetch("/api/assets",{method:"POST",credentials:"same-origin",headers:{"x-ms":"1","content-type":type},body:f})}catch(e){throw new Error("Sin conexión con el servidor")}
+    let d=null;try{d=await r.json()}catch(e){}
+    if(!r.ok)throw new Error((d&&d.error)||("Error "+r.status));
+    return{id:d.id,url:"/api/assets/"+d.id,sizeBytes:d.sizeBytes,contentType:d.contentType}
+  },
+  remove:async id=>{try{await api("DELETE","/api/assets/"+id)}catch(e){}}
+};
+window.blobUrl=id=>"/api/assets/"+id;
+const ready=(async()=>{try{window.__me=await api("GET","/api/me")}catch(e){window.__me={uid:null}}})();
+window.claude={use:async n=>{await ready;return({db,assets,user:{id:async()=>(window.__me&&window.__me.uid)||""}})[n]||null}};
+})();
+</script>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)*7%360;
+let MS=[],msgTo="",draft="",seen=0,mailPrev=0,AS,psig="",db,uid,P={},C=[],PH=[],B=[],cur,tab="home",editing=false,ready=false,pending=false,fileMode="";
+const TABS=["home","movies","music","photos","blog","people","invite","rank","mail"];
+const LEG={bg:"#ffffff",pat:"none",box:"#ffffff"};
+const eff=th=>{const t=Object.assign({},DEFTH,th||{});if(t.bg===LEG.bg&&t.pat===LEG.pat&&t.box===LEG.box&&!t.bgimg&&(!t.dir||t.dir==="none")){t.bg=DEFTH.bg;t.pat=DEFTH.pat;t.box=DEFTH.box;if(t.link==="#0033cc")t.link=DEFTH.link}return t};
+const DEFTH={bg:"#f4e9f7",pat:"polka",ink:"#000000",link:"#3333bb",box:"#e0cdf0",head:"#ff9933",font:"Verdana",bgm:"cover",op:"100",bd:"solid",fs:"12",bg2:"#ffffff",dir:"none",eff:"none",rad:"0",htx:"#ffffff",glow:"none",cur:"none"};
+const DEFINT={"General":"—","Música":"—","Películas y TV":"—","Libros":"—","Héroes":"—"};
+const CUR={star:"✨",heart:"💖",guitar:"🎸",skull:"💀"};let phi=0,feff="";
+const DEFP=n=>({name:n,status:"¡Acabo de llegar a MySpace!",mood:"feliz",song:"Mi canción del momento",about:"Cuéntale al mundo quién eres. Pulsa «Editar perfil» para cambiar todo esto.",meet:"Gente con buena música y buen humor.",d:{Origen:"Colombia",Estado:"Soltero/a",Signo:"Libra",Ocupación:"Soñador/a"},photo:"",friends:[],movies:[],music:[],mq:"★ Bienvenido a mi perfil ★",css:"",th:DEFTH});
+const nm=id=>(P[id]&&P[id].name)||"Anónimo";
+const av=id=>{const p=P[id];return `<div class="av" style="${p&&p.photo?`background-image:url(${p.photo})`:`background-color:hsl(${hue(id)},50%,55%)`}">${p&&p.photo?"":esc((nm(id)[0]||"?").toUpperCase())}</div>`};
+const uidn=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const up=o=>db.doc("profiles/"+uid).update(o);
+const toast=m=>{const t=$("#toast");t.textContent=String(m&&m.message||m);t.style.display="block";setTimeout(()=>t.style.display="none",4000)};
+const toData=(f,max,q)=>new Promise((ok,no)=>{const im=new Image(),u=URL.createObjectURL(f);im.onload=()=>{const s=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);ok(c.toDataURL("image/jpeg",q))};im.onerror=no;im.src=u});
+const PATX={};const pat=(p,c)=>PATX[p]?PATX[p](c):({dots:`radial-gradient(#0003 1px,transparent 1px) 0 0/8px 8px,${c}`,stripes:`repeating-linear-gradient(45deg,#0001 0 6px,transparent 6px 12px),${c}`,check:`conic-gradient(#0001 25%,transparent 0 50%,#0001 0 75%,transparent 0) 0 0/20px 20px,${c}`,grad:`linear-gradient(180deg,${c},#ff99cc)`,polka:`radial-gradient(circle at 20px 20px,#f6a6c6cc 13px,transparent 14px) 0 0/80px 80px,radial-gradient(circle at 60px 30px,#efe58acc 13px,transparent 14px) 0 0/80px 80px,radial-gradient(circle at 40px 62px,#9edcd0cc 13px,transparent 14px) 0 0/80px 80px,${c}`}[p]||c);
+const hex=v=>/^#[0-9a-f]{6}$/i.test(v)?v:"#000000";
+function theme(p){const t=eff(p.th),r=document.documentElement.style;r.setProperty("--hov",t.head!=="#ff9933"?hex(t.head):"");
+r.setProperty("--ink",hex(t.ink));r.setProperty("--link",hex(t.link));r.setProperty("--box",hex(t.box));r.setProperty("--head",hex(t.head));
+const bi=/^[0-9a-f]{32}$/.test(t.bgimg||"")?`url(${blobUrl(t.bgimg)}) ${t.bgm==="tile"?"0 0/auto repeat":"center/cover no-repeat fixed"},${hex(t.bg)}`:(t.dir&&t.dir!=="none"?(t.dir==="radial"?`radial-gradient(circle,${hex(t.bg)},${hex(t.bg2)})`:`linear-gradient(${["to bottom","to right","135deg","45deg"].includes(t.dir)?t.dir:"to bottom"},${hex(t.bg)},${hex(t.bg2)})`)+" fixed":pat(t.pat,hex(t.bg)));
+document.body.style.background=bi;r.setProperty("--op",(+t.op>=0&&+t.op<=100?+t.op:100)+"%");r.setProperty("--bd",["solid","dashed","dotted","double","ridge"].includes(t.bd)?t.bd:"solid");document.body.style.fontSize=Math.min(18,Math.max(10,+t.fs||12))+"px";r.setProperty("--rad",Math.min(24,Math.max(0,+t.rad||0))+"px");r.setProperty("--htx",hex(t.htx||"#ffffff"));document.body.style.textShadow=({glow:"0 0 4px "+hex(t.link),shadow:"1px 1px 2px #0008"})[t.glow]||"";document.body.style.cursor=CUR[t.cur]?`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><text y='20' font-size='20'>${CUR[t.cur]}</text></svg>`)}") 4 4, auto`:"";fx(t.eff);document.body.style.fontFamily=`"${String(t.font).replace(/["\\]/g,"")}",Verdana,sans-serif`;
+const css=String(p.css||"").replace(/@import[^;]*;?/gi,"").replace(/url\s*\([^)]*\)/gi,"none");
+$("#usercss").textContent=css?`#main{${css}}`:""}
+function fx(e){if(e===feff)return;feff=e;const el=$("#fx");el.innerHTML="";const S={snow:"❄",stars:"✨",hearts:"💖",petals:"🌸",notes:"🎵"}[e];if(!S)return;for(let i=0;i<18;i++){const s=document.createElement("span");s.textContent=S;s.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s;font-size:${12+Math.random()*14}px`;el.appendChild(s)}}
+function player(p){const T=(p.tracks||[]).filter(x=>/^[0-9a-f]{32}$/.test(x.id||"")),sig=cur+"|"+T.map(x=>x.id).join(),el=$("#player");if(sig===psig)return;psig=sig;
+if(!T.length){el.style.display="none";el.innerHTML="";return}
+el.style.display="block";el.innerHTML='<div><button id="pp">⏮</button> <button id="pn">⏭</button> <span id="pt"></span></div><audio id="au" controls></audio>';
+let i=0;const au=$("#au"),set=n=>{i=(n+T.length)%T.length;au.src=blobUrl(T[i].id);$("#pt").textContent="♫ "+T[i].t+" ("+(i+1)+"/"+T.length+")"},nx=n=>{set(i+n);au.play().catch(()=>{})};
+set(0);au.onended=()=>nx(1);$("#pp").onclick=()=>nx(-1);$("#pn").onclick=()=>nx(1)}
+function ptracks(){const m=P[uid];if(!m)return;$("#tl").innerHTML=(m.tracks||[]).map((x,i)=>`<div>♫ ${esc(x.t)} <span class="lk" style="color:red" data-a="musrm" data-i="${i}">✕</span></div>`).join("")||"<i>Sin canciones</i>"}
+function busy(){const a=document.activeElement;return a&&$("#main").contains(a)&&(a.isContentEditable||/INPUT|TEXTAREA/.test(a.tagName))}
+function render(){
+if(busy()){pending=true;return}
+const m=$("#main");
+if(!db){m.innerHTML=`<div class="box in">Cargando…</div>`;return}
+if(!ready){m.innerHTML=`<div class="box in">Cargando…</div>`;return}
+if(!uid){m.innerHTML=`<div class="box in">Inicia sesión en claude.ai para crear tu usuario.</div>`;return}
+if(!P[uid]){$("#nav").style.display="none";$("#fab").innerHTML="";m.innerHTML=`<div class="box" style="max-width:420px;margin:20px auto"><h3>Crear mi usuario</h3><div class="in"><p>Elige el nombre que verán todos en tus comentarios, fotos y blog.</p><input id="nn" maxlength="24" placeholder="Tu nombre de usuario"> <button class="b" data-a="signup">Crear usuario</button></div></div>`;return}
+$("#nav").style.display="flex";
+if(!cur||!P[cur])cur=uid;
+const p=P[cur],mine=cur===uid;theme(p);player(p);ptracks();
+$("#me").textContent="Hola, "+P[uid].name;
+$("#nav").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));
+$("#fab").innerHTML=mine?`${tab==="home"?`<button class="b" data-a="edit">${editing?"✅ Listo":"✏️ Editar perfil"}</button>`:""}<button class="b" data-a="panel">🎨 Estilo</button>`:"";
+document.body.classList.toggle("edit",editing&&mine&&tab==="home");
+const ban=mine||["people","invite","rank","mail"].includes(tab)?"":`<div class="box in">Estás viendo el perfil de <b>${esc(p.name)}</b> · <span class="lk" data-go="${uid}">volver al mío</span></div>`;
+if(tab!=="mail")mailPrev=seen;m.innerHTML=ban+(V[tab]||V.home)(p,mine);if(tab==="mail"){seen=Date.now();try{localStorage.setItem("ms_seen",seen)}catch(e){}}
+const nn=MS.filter(x=>x.to===uid&&x.ts>seen&&!(P[uid].blocked||[]).includes(x.from)).length;document.querySelector('[data-tab="mail"]').textContent=nn?"Mensajes ("+nn+")":"Mensajes"}
+const V={
+home:(p,mine)=>{const ed=k=>`data-k="${k}"${editing&&mine?' contenteditable="true"':""}`;
+const cs=C.filter(c=>c.to===cur);
+return `<div class="mq"><marquee scrollamount="4">${esc(p.mq)}</marquee></div><br><div class="cols"><div class="l">
+<h1 ${ed("name")}>${esc(p.name)}</h1>
+<div class="pic" ${mine&&editing?'data-a="myphoto" style="outline:1px dashed red;cursor:pointer;':'style="'}${p.photo?`background-image:url(${p.photo})`:""}">${p.photo?"":"📷 Sin foto"}</div>
+<div>«<span ${ed("status")}>${esc(p.status)}</span>»</div><div>Ánimo: <b ${ed("mood")}>${esc(p.mood)}</b></div>
+<div class="on2 blink">● ¡En línea ahora!</div>
+${mine?"":`<p><button class="b" data-a="addfriend">➕ Agregar a mi Top 8</button></p>`}
+<div class="box" style="margin-top:8px"><h3>Música</h3><div class="in">♫ <b ${ed("song")}>${esc(p.song)}</b></div></div>
+<div class="box"><h3>Detalles</h3><div class="ed-only" style="padding:4px"><input id="dk" placeholder="Dato" size="10"> <input id="dv" placeholder="Valor" size="10"> <button class="b" data-a="adddet">➕</button></div><table>${Object.entries(p.d||{}).map(([k,v])=>`<tr><td>${esc(k)}: <span class="x" data-rd="${esc(k)}">✕</span></td><td data-d="${esc(k)}"${editing&&mine?' contenteditable="true"':""}>${esc(v)}</td></tr>`).join("")}</table></div></div>
+<div class="r"><div class="box"><h3>Sobre mí</h3><div class="in" ${ed("about")}>${esc(p.about)}</div></div>
+<div class="box"><h3>Me gustaría conocer a</h3><div class="in" ${ed("meet")}>${esc(p.meet)}</div></div>
+<div class="box"><h3>Intereses</h3><div class="in"><table>${Object.entries(Object.assign({},DEFINT,p.int)).map(([k,v])=>`<tr><td>${esc(k)}:</td><td data-i2="${esc(k)}"${editing&&mine?' contenteditable="true"':""}>${esc(v)}</td></tr>`).join("")}</table></div></div>
+<div class="box"><h3>Mi cita favorita</h3><div class="in"><i ${ed("quote")}>${esc(p.quote||"—")}</i></div></div>
+<div class="box"><h3>Mis últimas fotos</h3><div class="in"><div class="t8">${PH.filter(x=>x.owner===cur).slice(0,4).map((x,i)=>`<img class="ph" data-phi="${i}" src="${esc(x.data)}" alt="">`).join("")||"<i>Sin fotos.</i>"}</div></div></div>
+<div class="box"><h3>Top 8 amigos de ${esc(p.name)}</h3><div class="in"><div class="t8">${(p.friends||[]).slice(0,8).map((f,i)=>`<div class="f"><span class="mv" data-mv="${i}">◄</span><span class="x" data-rf="${i}" style="position:absolute;right:2px;top:0">✕</span><div data-go="${esc(f)}" style="cursor:pointer">${av(f)}<a>${esc(nm(f))}</a></div></div>`).join("")||"<i>Aún sin amigos.</i>"}</div></div></div>
+<div class="box"><h3>Comentarios de ${esc(p.name)}</h3><div class="in">${cs.map(c=>`<div class="cm" data-go-wrap>${av(c.from)}<div><b class="lk" data-go="${esc(c.from)}">${esc(nm(c.from))}</b> <small>${esc(new Date(c.ts).toLocaleDateString("es-CO"))}</small>${c.from===uid||mine?` <span class="lk" style="color:red" data-dc="${esc(c.id)}">[borrar]</span>`:""}<br>${esc(c.text)}</div></div>`).join("")||"<i>Aún no hay comentarios.</i>"}
+<p>Comentando como <b>${esc(nm(uid))}</b>:<br><textarea id="ct" rows="3" maxlength="300" style="width:100%"></textarea><br><button class="b" data-a="comment">Publicar comentario</button></p></div></div></div></div>`},
+movies:(p,mine)=>lst(p,mine,"movies","🎬 Películas favoritas de ","Película","Por qué me gusta"),
+music:(p,mine)=>lst(p,mine,"music","🎵 Música favorita de ","Canción o disco","Artista"),
+photos:(p,mine)=>{const L=PH.filter(x=>x.owner===cur);return `<div class="box"><h3>📷 Fotos de ${esc(p.name)} (${L.length})</h3><div class="in">${mine?`<p><input id="cap" maxlength="80" placeholder="Descripción (opcional)"> <button class="b" data-a="addphotos">➕ Subir fotos</button></p>`:""}<div class="grid">${L.map(x=>`<div class="f"><img class="ph" data-big="${esc(x.id)}" src="${esc(x.data)}" alt="${esc(x.cap)}">${esc(x.cap)}${mine?` <span class="lk" style="color:red" data-dp="${esc(x.id)}">[borrar]</span>`:""}</div>`).join("")||"<i>Sin fotos todavía.</i>"}</div></div></div>`},
+blog:(p,mine)=>{const L=B.filter(x=>x.owner===cur);return `<div class="box"><h3>📝 Blog de ${esc(p.name)}</h3><div class="in">${mine?`<p><input id="bt" maxlength="80" placeholder="Título" style="width:100%"><br><textarea id="bx" rows="4" maxlength="2000" placeholder="Escribe tu entrada..." style="width:100%"></textarea><br><button class="b" data-a="post">Publicar</button></p>`:""}${L.map(x=>`<div class="cm" style="display:block"><b>${esc(x.title)}</b> <small>${esc(new Date(x.ts).toLocaleString("es-CO"))}</small>${mine?` <span class="lk" style="color:red" data-db="${esc(x.id)}">[borrar]</span>`:""}<div style="white-space:pre-wrap">${esc(x.text)}</div></div>`).join("")||"<i>Sin entradas.</i>"}</div></div>`},
+people:()=>`<div class="box"><h3>👥 Todos los usuarios (${Object.keys(P).length})</h3><div class="in"><div class="grid">${Object.keys(P).map(id=>`<div class="f" data-go="${esc(id)}" style="cursor:pointer">${av(id)}<a>${esc(nm(id))}</a></div>`).join("")}</div></div></div>`,
+invite:()=>`<div class="box"><h3>✉ Invitar amigos</h3><div class="in"><ol><li>Pulsa <b>Compartir</b> en la barra superior de claude.ai, sobre esta página.</li><li>Invita a tus amigos por correo y dales el rol de <b>Colaborador</b>, para que puedan escribir comentarios, subir fotos y publicar.</li><li>Cuando abran el enlace, verán «Crear mi usuario» y elegirán su nombre. Después aparecerán en la pestaña Amigos.</li></ol><p>Enlace de esta página:<br><input readonly value="${esc(location.href)}" style="width:100%" onfocus="this.select()"></p></div></div>`};
+let pq="";$("#sq").onkeydown=e=>{if(e.key==="Enter"){pq=$("#sq").value.trim().toLowerCase();go("people")}};
+V.people=()=>{const ids=Object.keys(P).filter(id=>!pq||nm(id).toLowerCase().includes(pq));return `<div class='box c-pu'><h3>👥 ${pq?"Resultados para «"+esc(pq)+"»":"Todos los usuarios"} (${ids.length})</h3><div class='in'><div class='grid'>${ids.map(id=>`<div class='f' data-go='${esc(id)}' style='cursor:pointer'>${av(id)}<a>${esc(nm(id))}</a></div>`).join("")||"<i>Nadie con ese nombre.</i>"}</div></div></div>`};
+V.home=(p,mine)=>{const E=mine&&editing,ct=E?" contenteditable='true'":"",ed=k=>`data-k='${k}'${ct}`,N=esc(p.name),cs=C.filter(c=>c.to===cur&&!(cur===uid&&(P[uid].blocked||[]).includes(c.from))),fr=(p.friends||[]).slice(0,8),bl=B.filter(x=>x.owner===cur).slice(0,4),ph=PH.filter(x=>x.owner===cur).slice(0,4),dv=[({f:"Mujer",m:"Hombre"})[p.gender]].concat(Object.values(p.d||{}).slice(0,2)).filter(Boolean),rw=(a,x,b,y)=>`<div class='row'><span data-a='${x}'>${a}</span><span data-a='${y}'>${b}</span></div>`;
+return `<div class='mq'><marquee scrollamount='4'>${esc(p.mq)}</marquee></div><br><div class='cols'><div class='l' style='flex-basis:360px'>
+<div class='sc'><span ${ed("name")}>${N}</span> ${esc(p.stick||"")}</div>
+<div style='display:flex;gap:10px;flex-wrap:wrap;margin:4px 0'><div class='pic' style='width:170px;flex:none;${p.photo?"background-image:url("+esc(p.photo)+");":""}${E?"outline:1px dashed red;cursor:pointer":""}'${E?" data-a='myphoto'":""}>${p.photo?"":"📷"}</div>
+<div style='flex:1;min-width:120px'>“<span ${ed("status")}>${esc(p.status)}</span>”<br><br>${dv.map(v=>esc(v)).join("<br>")}<br><br><b>Último acceso:</b><br>${new Date().toLocaleDateString("es-CO")}</div></div>
+<div><b>Ánimo:</b> <span ${ed("mood")}>${esc(p.mood)}</span></div>
+<div>Ver mi: <b class='lk' data-t2='blog'>Blog</b> | <b class='lk' data-t2='photos'>Fotos</b> | <b class='lk' data-t2='music'>Música</b></div>
+<div class='on2 blink'>● ¡En línea ahora!</div>${!mine&&(P[uid].friends||[]).includes(cur)?`<p><button class='b' data-a='unfriend' data-id='${esc(cur)}'>💔 Eliminar de mis amigos</button></p>`:""}
+<div class='ct s-ct'>${rw("EMAIL","mailto","FWD","fwd")}${rw("ADD","addfriend","FAV","fav")}${rw("IM","tocomment","BLOCK","block")}${rw("INVITE","invitego","RANK","rank")}</div>
+<div class='ct s-ct'><b>URL de MySpace:</b><br><a>${esc(location.href.split("#")[0])}</a></div>
+<div class='box c-pu s-int'><h3>Intereses de ${N}</h3><div class='in'><table class='it'>${Object.entries(Object.assign({},DEFINT,p.int)).map(([k,v])=>`<tr><td>${esc(k)}</td><td data-i2='${esc(k)}'${ct}>${esc(v)}</td></tr>`).join("")}</table></div></div>
+<div class='box c-pu s-det'><h3>Detalles</h3><div class='in'><div class='ed-only'><input id='dk' placeholder='Dato' size='9'> <input id='dv' placeholder='Valor' size='9'> <button class='b' data-a='adddet'>➕</button></div><div class='ed-only' style='padding:2px 4px'>${(CHIPS[p.gender]||CHIPS.o).filter(k=>!(p.d||{})[k]).map(k=>`<span class='lk' data-a='chip' data-k2='${esc(k)}'>+${esc(k)}</span> `).join(" ")}</div><table class='it'>${Object.entries(p.d||{}).map(([k,v])=>`<tr><td>${esc(k)} <span class='x' data-rd='${esc(k)}'>✕</span></td><td data-d='${esc(k)}'${ct}>${esc(v)}</td></tr>`).join("")}</table></div></div>
+</div><div class='r'>
+<div style='font:bold 17px Arial'>Últimas entradas del blog de ${N}<br><span class='lk' data-t2='blog'>[Ver blog]</span></div>
+<div style='margin:8px 0 12px'>${bl.map(x=>esc(x.title)+" <span class='lk' data-t2='blog'>(ver más)</span><br>").join("")||"<i>Sin entradas.</i>"}</div>
+<div class='box c-or s-blurbs'><h3>Blurbs de ${N}</h3><div class='in'><div class='s-about'><div class='ban'>sobre mí</div><div style='text-align:center;padding:8px;white-space:pre-wrap' ${ed("about")}>${esc(p.about)}</div></div><div class='s-meet'><div class='ban' style='font-size:24px'>me gustaría conocer a</div><div style='text-align:center;padding:8px;white-space:pre-wrap' ${ed("meet")}>${esc(p.meet)}</div></div></div></div>
+<div class='box c-ye s-fr'><h3>Espacio de amigos de ${N}</h3><div class='in'><p>${N} tiene <b style='color:#2a3fd0'>${(p.friends||[]).length}</b> amigos. <span class='lk' data-t2='friends'>[ver todos]</span></p><div class='fs'>${fr.map((f,i)=>`<div class='f'><span class='mv' data-mv='${i}'>◄</span><span class='x' data-rf='${i}' style='position:absolute;right:2px;top:0'>✕</span><b class='lk' data-go='${esc(f)}' style='font-size:11px'>${esc(nm(f))}</b>${av(f)}${mine?`<div><span class='lk' style='color:#c00;font-size:10px' data-a='unfriend' data-id='${esc(f)}'>Eliminar</span></div>`:""}</div>`).join("")||"<i>Aún sin amigos.</i>"}</div></div></div>
+<div class='box c-pu s-ph'><h3>Fotos de ${N}</h3><div class='in'><div class='t8'>${ph.map((x,i)=>`<img class='ph' data-phi='${i}' src='${esc(x.data)}' alt=''>`).join("")||"<i>Sin fotos.</i>"}</div></div></div>
+<div class='box c-pk s-cm'><h3>Comentarios de amigos de ${N}</h3><div class='in'><p>Mostrando <b>${cs.length}</b> comentarios ( <span class='lk' data-a='tocomment'>Agregar comentario</span> )</p>${cs.map(c=>`<div class='cmr'><div style='padding:4px;text-align:center;border-right:2px dashed #e34ea5'><b class='lk' style='font-size:11px' data-go='${esc(c.from)}'>${esc(nm(c.from))}</b>${av(c.from)}</div><div style='padding:6px'><b>${esc(new Date(c.ts).toLocaleDateString("es-CO"))}</b><br>${esc(c.text)}<br><small style='color:#777'>⚑ Reportar comentario</small>${c.from===uid||mine?` <span class='lk' style='color:red' data-dc='${esc(c.id)}'>[borrar]</span>`:""}</div></div>`).join("")||"<i>Aún no hay comentarios.</i>"}${(p.blocked||[]).includes(uid)?"<p><i>No puedes comentar en este perfil.</i></p>":`<p>Comentando como <b>${esc(nm(uid))}</b>:<br><textarea id='ct' rows='3' maxlength='300' style='width:100%'></textarea><br><button class='b' data-a='comment'>Publicar comentario</button></p>`}</div></div>
+</div></div>`};
+try{seen=+localStorage.getItem("ms_seen")||0}catch(e){}mailPrev=seen;
+const BASE={pat:"none",dir:"none",eff:"none",rad:"0",bd:"solid",op:"100",cur:"none",glow:"none",bgimg:"",htx:"#ffffff",font:"Verdana",head:"#ff9933",bgm:"cover"};
+const PRE={pastel:{bg:"#f4e9f7",pat:"polka",ink:"#000000",link:"#3333bb",box:"#e0cdf0"},emo:{bg:"#111111",pat:"stripes",ink:"#f2f2f2",link:"#ff4fa3",box:"#1d1d1d",head:"#d6006f",font:"Trebuchet MS",eff:"stars",bd:"dashed"},ocean:{bg:"#0a4d8c",bg2:"#47c5e8",dir:"to bottom",ink:"#05243f",link:"#0b3f9c",box:"#d6f0fb",head:"#1b8fc7",rad:"8"},sunset:{bg:"#ff7e5f",bg2:"#6a3093",dir:"to bottom",ink:"#2a0f2e",link:"#8b1e6f",box:"#ffe9d6",head:"#d9487a",eff:"petals",rad:"10"},hacker:{bg:"#000000",ink:"#33ff33",link:"#66ffcc",box:"#0a140a",head:"#0a7a0a",htx:"#caffca",font:"Courier New"},gum:{bg:"#ffc2e2",bg2:"#ffe6f5",dir:"135deg",ink:"#5a0040",link:"#d6007f",box:"#fff0f8",head:"#ff4fa3",font:"Comic Sans MS",eff:"hearts",rad:"14",bd:"dotted",cur:"heart"},forest:{bg:"#2f5d3a",bg2:"#a8d5a2",dir:"to bottom",ink:"#1b2d1b",link:"#2b6b2b",box:"#e4f1dc",head:"#3f7d4a",font:"Georgia",rad:"6"}};
+$("#tpre").onchange=async e=>{const k=e.target.value;e.target.value="";if(!k||!PRE[k]||!P[uid])return;const nt=Object.assign({},eff(P[uid].th),BASE,PRE[k]);try{await up({th:nt});Object.entries(MAP).forEach(([id,kk])=>{const el=$("#"+id);if(el)el.value=nt[kk]});toast("Tema aplicado ✨")}catch(x){toast(x)}};
+const people0=V.people;V.people=()=>{const fv=(P[uid].favs||[]).filter(id=>P[id]);return (pq||!fv.length?"":`<div class='box c-ye'><h3>⭐ Mis favoritos (${fv.length})</h3><div class='in'><div class='grid'>${fv.map(id=>`<div class='f' data-go='${esc(id)}' style='cursor:pointer'>${av(id)}<a>${esc(nm(id))}</a></div>`).join("")}</div></div></div>`)+people0()};
+V.rank=()=>{const sc={};Object.keys(P).forEach(id=>sc[id]={f:0,v:0,c:0,p:0});Object.values(P).forEach(q=>{(q.friends||[]).forEach(f=>{if(sc[f])sc[f].f++});(q.favs||[]).forEach(f=>{if(sc[f])sc[f].v++})});C.forEach(c=>{if(sc[c.to]&&c.from!==c.to)sc[c.to].c++});PH.forEach(x=>{if(sc[x.owner])sc[x.owner].p++});
+const L=Object.keys(sc).map(id=>Object.assign({id,s:sc[id].f*3+sc[id].v*2+sc[id].c+sc[id].p},sc[id])).sort((a,b)=>b.s-a.s).slice(0,10);
+return `<div class='box c-pk'><h3>🏆 Ránking de popularidad</h3><div class='in'><p>Puntos: 3 por cada amigo que te agrega, 2 por cada favorito, 1 por cada comentario recibido y 1 por cada foto subida.</p><table class='it'>${L.map((x,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td data-go='${esc(x.id)}' style='cursor:pointer'><b class='lk'>${esc(nm(x.id))}</b> — ${x.s} pts <small>(👥${x.f} ⭐${x.v} 💬${x.c} 📷${x.p})</small></td></tr>`).join("")}</table></div></div>`};
+V.mail=()=>{const me=P[uid],bl=me.blocked||[],inb=MS.filter(m=>m.to===uid&&!bl.includes(m.from)),snt=MS.filter(m=>m.from===uid),opts=Object.keys(P).filter(id=>id!==uid&&!(P[id].blocked||[]).includes(uid));
+const row=(m,o)=>{const nw=!o&&m.ts>mailPrev;return `<div class='cmr' style='grid-template-columns:1fr'><div style='padding:6px${nw?";background:#fff6a8":""}'><b>${o?"Para: ":"De: "}<span class='lk' data-go='${esc(o?m.to:m.from)}'>${esc(nm(o?m.to:m.from))}</span></b> <small>${esc(new Date(m.ts).toLocaleString("es-CO"))}</small>${nw?" <b style='color:#c00'>¡nuevo!</b>":""}<br><span style='white-space:pre-wrap'>${esc(m.text)}</span><br>${o?"":`<span class='lk' data-a='reply' data-to='${esc(m.from)}'>Responder</span> `}<span class='lk' style='color:red' data-a='delmsg' data-id='${esc(m.id)}'>[borrar]</span></div></div>`};
+return `<div class='box c-pk'><h3>✉ Nuevo mensaje</h3><div class='in'><p><small>Aviso: los mensajes no están cifrados de extremo a extremo. Solo los ven quien los envía y quien los recibe (o los miembros del grupo). No envíes contraseñas ni datos sensibles.</small></p><select id='mto'><option value=''>— Para —</option>${opts.map(id=>`<option value='${esc(id)}'${id===msgTo?" selected":""}>${esc(nm(id))}</option>`).join("")}</select><br><textarea id='mtx' rows='4' maxlength='600' style='width:100%;margin:4px 0'>${esc(draft)}</textarea><br><button class='b' data-a='sendmsg'>Enviar</button></div></div><div class='box c-pu'><h3>📥 Recibidos (${inb.length})</h3><div class='in'>${inb.map(m=>row(m,0)).join("")||"<i>Bandeja vacía.</i>"}</div></div><div class='box c-or'><h3>📤 Enviados (${snt.length})</h3><div class='in'>${snt.map(m=>row(m,1)).join("")||"<i>Nada enviado.</i>"}</div></div>`};
+V.photos=(p,mine)=>{const L=PH.filter(x=>x.owner===cur);if(phi>=L.length)phi=Math.max(0,L.length-1);const x=L[phi];
+return `<div class="box"><h3>📷 Fotos de ${esc(p.name)} (${L.length})</h3><div class="in">${mine?`<p><input id="cap" maxlength="80" placeholder="Descripción (opcional)"> <button class="b" data-a="addphotos">➕ Subir fotos</button></p>`:""}
+${x?`<div style="text-align:center"><div style="display:flex;align-items:center;justify-content:center;gap:6px"><button class="b" data-ph="-1" style="font-size:22px">◄</button><img src="${esc(x.data)}" alt="${esc(x.cap)}" data-big="${esc(x.id)}" style="max-width:calc(100% - 90px);max-height:70vh;border:3px solid #fff;outline:1px solid var(--line);cursor:zoom-in"><button class="b" data-ph="1" style="font-size:22px">►</button></div><p><b>${phi+1} / ${L.length}</b> ${esc(x.cap)}${mine?` <span class="lk" style="color:red" data-dp="${esc(x.id)}">[borrar]</span>`:""}</p></div><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(70px,1fr))">${L.map((y,i)=>`<img class="ph" data-phi="${i}" src="${esc(y.data)}" alt="" style="${i===phi?"outline:3px solid var(--head)":""}">`).join("")}</div>`:"<i>Sin fotos todavía.</i>"}</div></div>`};
+addEventListener("keydown",e=>{if(tab!=="photos"||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;const n=PH.filter(z=>z.owner===cur).length;if(n&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){phi=(phi+(e.key==="ArrowRight"?1:-1)+n)%n;render()}});
+function lst(p,mine,key,t,a,b){const L=p[key]||[];return `<div class="box"><h3>${t}${esc(p.name)}</h3><div class="in">${mine?`<p><input id="la" maxlength="80" placeholder="${a}"> <input id="lb" maxlength="80" placeholder="${b}"> <button class="b" data-a="add" data-key="${key}">Agregar</button></p>`:""}<table>${L.map((x,i)=>`<tr><td>${esc(x.a)}</td><td>${esc(x.b)}${mine?` <span class="lk" style="color:red" data-ri="${i}" data-key="${key}">✕</span>`:""}</td></tr>`).join("")||"<tr><td><i>Todavía vacío.</i></td></tr>"}</table></div></div>`}
+const go=t=>{tab=t;editing=false;if(location.hash!=="#"+t)location.hash=t;render()};
+$("#nav").onclick=e=>{const t=e.target.dataset.tab;if(t){pq="";if(["home","movies","music","photos","blog"].includes(t)&&tab===t&&cur!==uid)cur=uid;else if(["people","invite"].includes(t)===false&&tab==="people"&&false){}go(t)}};
+addEventListener("hashchange",()=>{const t=location.hash.slice(1);if(TABS.includes(t)&&t!==tab){tab=t;editing=false;render()}});
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-a],[data-go],[data-mv],[data-rf],[data-dc],[data-dp],[data-db],[data-ri],[data-big],[data-ph],[data-phi],[data-rd],[data-t2]");if(!t)return;
+const D=t.dataset,me=P[uid];
+try{
+if(D.go){cur=D.go;phi=0;go("home");return}
+if(D.t2){go(D.t2);return}
+if(D.ph){const n=PH.filter(z=>z.owner===cur).length;if(n){phi=(phi+(+D.ph)+n)%n;render()}return}
+if(D.phi!==undefined){phi=+D.phi;if(tab!=="photos")go("photos");else render();return}
+if(D.big){const x=PH.find(z=>z.id===D.big);if(x){$("#big img").src=x.data;$("#big").style.display="flex"}return}
+if(D.mv!==undefined){const f=[...me.friends],i=+D.mv;if(i>0){[f[i-1],f[i]]=[f[i],f[i-1]];await up({friends:f})}}
+else if(D.rf!==undefined){await up({friends:me.friends.filter((_,i)=>i!==+D.rf)})}
+else if(D.rd){const o=Object.assign({},me),d=Object.assign({},me.d);delete d[D.rd];delete o.id;o.d=d;await db.doc("profiles/"+uid).set(o)}
+else if(D.dc){await db.doc("comments/"+D.dc).delete()}
+else if(D.dp){await db.doc("photos/"+D.dp).delete()}
+else if(D.db){await db.doc("blog/"+D.db).delete()}
+else if(D.ri!==undefined){await up({[D.key]:me[D.key].filter((_,i)=>i!==+D.ri)})}
+else if(D.a==="signup"){const n=$("#nn").value.trim();if(!n)return;await db.doc("profiles/"+uid).set(DEFP(n))}
+else if(D.a==="edit"){editing=!editing;render()}
+else if(D.a==="adddet"){const k=$("#dk").value.trim(),v=$("#dv").value.trim();if(!k)return;await up({d:Object.assign({},me.d,{[k]:v||"—"})})}
+else if(D.a==="panel"){const pn=$("#panel"),th=eff(me.th);Object.entries(MAP).forEach(([id,k])=>$("#"+id).value=th[k]);$("#tmq").value=me.mq;$("#tcss").value=me.css;ptracks();pn.classList.toggle("open")}
+else if(D.a==="bgup"){fileMode="bg";$("#file").accept="image/*";$("#file").multiple=false;$("#file").click()}
+else if(D.a==="bgrm"){await up({th:Object.assign({},eff(me.th),{bgimg:""})})}
+else if(D.a==="musup"){fileMode="mus";$("#file").accept="audio/*";$("#file").multiple=false;$("#file").click()}
+else if(D.a==="musrm"){await up({tracks:(me.tracks||[]).filter((_,k)=>k!==+D.i)})}
+else if(D.a==="myphoto"){fileMode="me";$("#file").multiple=false;$("#file").click()}
+else if(D.a==="addphotos"){fileMode="gal";$("#file").multiple=true;$("#file").click()}
+else if(D.a==="fav"){if(cur===uid)return toast("Ese eres tú 😄");const f=me.favs||[],on=f.includes(cur);await up({favs:on?f.filter(x=>x!==cur):[...f,cur]});toast(on?"Quitado de favoritos":"⭐ Agregado a favoritos")}
+else if(D.a==="block"){if(cur===uid)return toast("No puedes bloquearte a ti 😄");const b=me.blocked||[],on=b.includes(cur);await up({blocked:on?b.filter(x=>x!==cur):[...b,cur]});toast(on?"Usuario desbloqueado":"🚫 Bloqueado: ya no verás sus comentarios ni mensajes")}
+else if(D.a==="fwd"){msgTo="";draft="Mira el perfil de "+nm(cur)+" 👀";go("mail")}
+else if(D.a==="mailto"){if(cur===uid)return toast("Ese eres tú 😄");msgTo=cur;draft="";go("mail")}
+else if(D.a==="rank"){go("rank")}
+else if(D.a==="reply"){msgTo=D.to;draft="";render();setTimeout(()=>{const t=$("#mtx");if(t)t.focus()},50)}
+else if(D.a==="delmsg"){await db.doc("msgs/"+D.id).delete()}
+else if(D.a==="sendmsg"){const to=$("#mto").value,tx=$("#mtx").value.trim();if(!to||!tx)return toast("Elige destinatario y escribe un mensaje");if((P[to].blocked||[]).includes(uid))return toast("No puedes enviar mensajes a este usuario");await db.collection("msgs").doc(uidn()).set({from:uid,to,text:tx,ts:Date.now()});draft="";msgTo=to;toast("Mensaje enviado ✉")}
+else if(D.a==="deco"){toast("Solo de adorno por ahora ✨")}
+else if(D.a==="invitego"){go("invite")}
+else if(D.a==="search"){pq=$("#sq").value.trim().toLowerCase();go("people")}
+else if(D.a==="tocomment"){const c=$("#ct");if(c){c.scrollIntoView({block:"center"});c.focus()}else toast("Abre un perfil para comentar")}
+else if(D.a==="addfriend"){if(cur===uid)return toast("Ese eres tú 😄");if(me.friends.includes(cur))return toast("Ya es tu amigo. Para quitarlo usa «Eliminar de mis amigos»");if(me.friends.length>=100)return toast("Llegaste al máximo de 100 amigos: quita a alguien primero");await up({friends:[...me.friends,cur]});toast("¡Agregado a tu Top 8!")}
+else if(D.a==="comment"){if((P[cur].blocked||[]).includes(uid))return toast("No puedes comentar en este perfil");const x=$("#ct").value.trim();if(!x)return;await db.collection("comments").doc(uidn()).set({to:cur,from:uid,text:x,ts:Date.now()})}
+else if(D.a==="add"){const a=$("#la").value.trim(),b=$("#lb").value.trim();if(!a)return;await up({[D.key]:[...(me[D.key]||[]),{a,b}]})}
+else if(D.a==="post"){const ti=$("#bt").value.trim(),x=$("#bx").value.trim();if(!ti||!x)return;await db.collection("blog").doc(uidn()).set({owner:uid,title:ti,text:x,ts:Date.now()})}
+}catch(x){toast(x)}});
+$("#big").onclick=()=>$("#big").style.display="none";
+$("#file").onchange=async e=>{const fs=[...e.target.files];e.target.value="";if(!fs.length)return;
+e.target.accept="image/*";try{if(fileMode==="bg"||fileMode==="mus"){if(!AS)return toast("Subir archivos no está disponible aquí");toast("Subiendo…");const f=fs[0],r=await AS.upload(f);$("#toast").style.display="none";const me=P[uid];if(fileMode==="bg")await up({th:Object.assign({},eff(me.th),{bgimg:r.id})});else{if((me.tracks||[]).length>=8)return toast("Máximo 8 canciones");await up({tracks:[...(me.tracks||[]),{t:f.name.replace(/\.[^.]+$/,"").slice(0,60),id:r.id}]})}}else if(fileMode==="me"){await up({photo:await toData(fs[0],300,.8)})}
+else{const cap=($("#cap")||{}).value||"";toast("Subiendo…");for(const f of fs){await db.collection("photos").doc(uidn()).set({owner:uid,data:await toData(f,700,.72),cap:cap.trim(),ts:Date.now()})}$("#toast").style.display="none"}}catch(x){toast(x)}};
+document.addEventListener("focusout",async e=>{const t=e.target,D=t.dataset||{};
+try{if(D.k&&editing){await up({[D.k]:t.innerText.trim()})}else if(D.d&&editing){await up({d:Object.assign({},P[uid].d,{[D.d]:t.innerText.trim()})})}else if(D.i2&&editing){await up({int:Object.assign({},DEFINT,P[uid].int,{[D.i2]:t.innerText.trim()})})}}catch(x){toast(x)}
+if(pending){pending=false;setTimeout(render,60)}});
+const MAP={tbg:"bg",tpat:"pat",tink:"ink",tlink:"link",tbox:"box",thead:"head",tfont:"font",tbgm:"bgm",top:"op",tbd:"bd",tfs:"fs",tbg2:"bg2",tdir:"dir",teff:"eff",trad:"rad",thtx:"htx",tglow:"glow",tcur:"cur"};let tm;
+const debounced=f=>{clearTimeout(tm);tm=setTimeout(()=>f().catch(toast),400)};
+Object.entries(MAP).forEach(([id,k])=>{$("#"+id).oninput=e=>debounced(()=>up({th:Object.assign({},eff(P[uid].th),{[k]:e.target.value})}))});
+$("#tmq").oninput=e=>debounced(()=>up({mq:e.target.value}));
+$("#tcss").oninput=e=>debounced(()=>up({css:e.target.value}));
+(async()=>{
+const h=location.hash.slice(1);if(TABS.includes(h))tab=h;
+setTimeout(()=>{if(!ready&&db&&window.__me&&window.__me.uid)$("#main").innerHTML='<div class="box in">No se pudieron cargar los datos. Recarga la página.</div>'},10000);
+if(!window.claude){render();return}
+const [u,d]=await Promise.all([claude.use("user"),claude.use("db")]);claude.use("assets").then(a=>{AS=a;if(!a)document.querySelectorAll('[data-a="bgup"],[data-a="musup"]').forEach(b=>b.style.display="none")}).catch(()=>{});
+if(!u||!d){render();return}
+db=d;uid=await u.id();render();
+const sub=(c,fn)=>db.collection(c).onSnapshot(s=>{fn(s.docs.map(x=>Object.assign({id:x.id},x.data())));if(c==="profiles")ready=true;render()},e=>toast(e));
+sub("profiles",a=>{P={};a.forEach(x=>P[x.id]=x)});
+sub("comments",a=>C=a.sort((x,y)=>y.ts-x.ts));
+sub("photos",a=>PH=a.sort((x,y)=>y.ts-x.ts));
+sub("blog",a=>B=a.sort((x,y)=>y.ts-x.ts));
+sub("msgs",a=>MS=a.sort((x,y)=>y.ts-x.ts));
+})();
+render();
+</script>
+<script>
+const CHIPS={f:["Color favorito","Mejor amiga","Marca favorita","Signo","Serie favorita","Flor favorita"],m:["Equipo favorito","Videojuego","Deporte","Carro o moto","Mejor amigo","Comida favorita"],o:["Color favorito","Serie favorita","Mascota","Hobby","Comida favorita","Lugar soñado"]};
+(function(){
+let authUid=null,seenMap={},curPeer="";
+try{seenMap=JSON.parse(localStorage.getItem("ms_seen2")||"{}")}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem("ms_seen2",JSON.stringify(seenMap))}catch(e){}};
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:".chat{display:flex;flex-wrap:wrap;min-height:340px}.cl{flex:0 0 210px;max-width:100%;border-right:2px dashed #e34ea5;max-height:480px;overflow:auto}.cl>div[data-peer]{padding:6px 8px;cursor:pointer;border-bottom:1px dotted #e34ea5}.cl .sel{background:#fff6a8}.thr{flex:1;min-width:240px;display:flex;flex-direction:column}#msgs{flex:1;max-height:380px;min-height:200px;overflow:auto;padding:8px}.bub{max-width:80%;padding:6px 10px;border-radius:12px;margin:4px 0;white-space:pre-wrap;word-break:break-word}.bub small{opacity:.7;font-size:9px}.bme{background:#c8449f;color:#fff;margin-left:auto;border-bottom-right-radius:2px}.bhim{background:#fff;color:#000;border:1px solid #cdb;border-bottom-left-radius:2px}.dsep{text-align:center;font-size:10px;color:#777;margin:6px 0}.bdg{background:#c00;color:#fff;border-radius:9px;padding:0 6px;font-size:10px}"}));
+Object.assign(PRE,{lavender:{bg:"#e6d9ff",bg2:"#ffd9f2",dir:"135deg",ink:"#2d1b4e",link:"#6a2fb5",box:"#f5eeff",head:"#9b6fd6",rad:"12",eff:"stars"},rose:{bg:"#ffe3e8",pat:"dots",ink:"#4a1a24",link:"#c2185b",box:"#fff5f6",head:"#e57391",font:"Georgia",rad:"10",eff:"petals"},carbon:{bg:"#1c1f24",bg2:"#3a4048",dir:"to bottom",ink:"#e8eaed",link:"#5ab0ff",box:"#262a30",head:"#3d6fa8",font:"Trebuchet MS"},sport:{bg:"#0d3b66",bg2:"#f95738",dir:"135deg",ink:"#10202e",link:"#c2410c",box:"#eaf1f8",head:"#f95738",font:"Arial Black",rad:"4"}});
+const THN={pastel:"Lunares pastel (2008)",emo:"Emo negro y rosa",ocean:"Océano",sunset:"Atardecer",hacker:"Hacker verde",gum:"Chicle",forest:"Bosque",lavender:"Lavanda",rose:"Rosa vintage",carbon:"Carbón",sport:"Deportivo",night:"Noche estrellada",tropical:"Verano tropical",autumn:"Otoño",synth:"Synthwave 80s",goth:"Gótico",cotton:"Algodón de azúcar",sky:"Cielo",mint:"Menta",arcade:"Arcade",sepia:"Vintage sepia",urban:"Urbano",sakura:"Sakura",fire:"Fuego",party:"Fiesta"};
+const SUG={f:["pastel","gum","lavender","rose","sakura","cotton","sunset"],m:["ocean","carbon","sport","hacker","forest","urban","arcade"],o:["pastel","emo","night","synth","mint","sky","sepia"]};
+const STK={f:["","🎀","💄","🌸","💅","👑","🦋","💖"],m:["","⚽","🎮","🏍️","🏋️","🎸","🚗","🔥"],o:["","⭐","🎵","🌈","✨","🎧","🌙","🐾"]};
+const rnd2=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(b=>b.toString(16).padStart(2,"0")).join("");
+const err=(id,m)=>{const e=$("#"+id);if(e)e.textContent=m};
+const api=(m,p,b)=>window.__api(m,p,b);
+async function logout(){try{await api("POST","/api/logout")}catch(e){}location.reload()}
+function showLogin(){const m=$("#main"),a=document.activeElement;if($("#lu,#cn")&&a&&m.contains(a)&&/INPUT|SELECT/.test(a.tagName))return;
+$("#nav").style.display="none";$("#fab").innerHTML="";$("#player").style.display="none";psig="";$("#me").textContent="";$("#panel").classList.remove("open");document.body.classList.remove("edit");theme({});$(".srch").style.display="none";
+m.innerHTML=`<div class='box c-pu' style='max-width:460px;margin:16px auto'><h3>🔐 Entrar</h3><div class='in'><input id='lu' placeholder='Tu nombre de usuario' maxlength='24' autocomplete='username'><br><input type='password' id='lp' placeholder='Contraseña' autocomplete='current-password'><br><label><input type='checkbox' id='lr'> Recordarme en este dispositivo</label><br><button class='b' data-a='login'>Entrar</button> <b id='lerr' style='color:#c00'></b></div></div>
+<div class='box c-pk' style='max-width:460px;margin:16px auto'><h3>✨ Crear usuario</h3><div class='in'><input id='cn' placeholder='Nombre de usuario' maxlength='24' autocomplete='username'><br><input type='password' id='cp1' placeholder='Contraseña (mín. 6)' autocomplete='new-password'><br><input type='password' id='cp2' placeholder='Repite la contraseña' autocomplete='new-password'><br>Perfil para: <select id='cg'><option value='f'>Mujer</option><option value='m'>Hombre</option><option value='o'>Otro / prefiero no decir</option></select><br><button class='b' data-a='mkuser'>Crear usuario</button> <b id='cerr' style='color:#c00'></b></div></div>`}
+async function doLogin(){const n=$("#lu").value.trim(),pw=$("#lp").value;if(!n||!pw)return err("lerr","Escribe tu usuario y tu contraseña");err("lerr","Entrando…");
+try{await api("POST","/api/login",{name:n,password:pw,remember:$("#lr").checked});location.reload()}catch(x){err("lerr",x.message)}}
+async function mk(){const n=$("#cn").value.trim(),p1=$("#cp1").value,p2=$("#cp2").value,g=$("#cg").value;
+if(n.length<2)return err("cerr","El nombre necesita mínimo 2 caracteres");if(p1.length<6)return err("cerr","La contraseña necesita mínimo 6 caracteres");if(p1!==p2)return err("cerr","Las contraseñas no coinciden");
+const pr=DEFP(n);pr.gender=g;if(g==="m")pr.th=Object.assign({},DEFTH,BASE,PRE.ocean);
+err("cerr","Creando tu perfil…");try{await api("POST","/api/register",{name:n,password:p1,gender:g,profile:pr,remember:false});location.reload()}catch(x){err("cerr",x.message)}}
+async function chpw(){const o=$("#cp0").value,a=$("#cp1b").value,b=$("#cp2b").value;if(!o)return err("cperr","Escribe tu contraseña actual");if(a.length<6)return err("cperr","Mínimo 6 caracteres");if(a!==b)return err("cperr","No coinciden");
+try{await api("POST","/api/password",{old:o,new:a});err("cperr","✔ Contraseña cambiada")}catch(x){err("cperr",x.message)}}
+function buildPre(){const g=(P[uid]&&P[uid].gender)||"o",s=SUG[g],o=k=>`<option value="${k}">${THN[k]}</option>`;$("#tpre").innerHTML=`<option value="">— elegir un tema —</option><optgroup label="Sugeridos para ti">${s.map(o).join("")}</optgroup><optgroup label="Más temas">${Object.keys(THN).filter(k=>!s.includes(k)).map(o).join("")}</optgroup>`}
+function fillStk(){const me=P[uid],g=$("#tgen").value||"o";$("#tstk").innerHTML=STK[g].map(s=>`<option value="${s}">${s||"— ninguno —"}</option>`).join("");$("#tstk").value=(me&&me.stick)||""}
+function panelFill(){if(!P[uid])return;$("#tgen").value=P[uid].gender||"o";fillStk();buildPre();fillSec();$("#tnc").value=hex(eff(P[uid].th).nc||"#2a3fd0")}
+$("#tgen").onchange=async e=>{const g=e.target.value;try{await up({gender:g});if(!STK[g].includes(P[uid].stick||""))await up({stick:""});fillStk();buildPre()}catch(x){toast(x)}};
+$("#tstk").onchange=e=>up({stick:e.target.value}).catch(toast);
+const SECD={blurbs:{h:"#e0872c"},about:{h:"#6a3fc4"},meet:{h:"#6a3fc4"},ct:{h:"#e34ea5",b:"#fdeaf3",x:"#d63aa5"},int:{h:"#9a6fd8"},det:{h:"#9a6fd8"},fr:{h:"#c9c53a"},ph:{h:"#9a6fd8"},cm:{h:"#e34ea5"}};
+BASE.sec={};
+function fillSec(){if(!P[uid])return;const k=$("#tsec").value,t=eff(P[uid].th),o=(t.sec||{})[k]||{},d=SECD[k];$("#tsh").value=o.h||d.h;$("#tsb").value=o.b||d.b||t.box;$("#tst").value=o.x||d.x||t.ink}
+function secCss(p){const t=eff(p.th),sec=t.sec||{};let c="";
+for(const k of Object.keys(SECD)){const o=sec[k];if(!o)continue;const h=o.h?hex(o.h):"",b=o.b?hex(o.b):"",x=o.x?hex(o.x):"";
+if(k==="ct"){c+=`.ct.s-ct{${h?`border-color:${h};`:""}${b?`background:${b};`:""}}`+(b?`.ct.s-ct .row:nth-child(odd){background:${b}}.ct.s-ct .row:nth-child(even){background:color-mix(in srgb,${b} 55%,#fff)}`:"")+(x?`.ct.s-ct,.ct.s-ct .row{color:${x}}`:"")}
+else if(k==="about"||k==="meet"){c+=`.s-${k}{${b?`background:${b};`:""}${x?`color:${x};`:""}}`+(h?`.s-${k} .ban{background:linear-gradient(135deg,${h},color-mix(in srgb,${h} 55%,#fff))}`:"")}
+else{c+=`.s-${k}{${h?`--hov:${h};`:""}}`+(b?`.s-${k} .in{background:${b}}`:"")+(x?`.s-${k} .in{color:${x}}`:"")}}
+let st=$("#seccss");if(!st){st=document.createElement("style");st.id="seccss";document.head.appendChild(st)}st.textContent=c}
+const th0=theme;theme=function(p){th0(p);secCss(p)};
+BASE.nc="#2a3fd0";
+const th1=theme;theme=function(p){th1(p);document.documentElement.style.setProperty("--nc",hex(eff((p&&p.th)||{}).nc||"#2a3fd0"))};
+$("#tnc").oninput=e=>{const v=e.target.value;debounced(()=>up({th:Object.assign({},eff(P[uid].th),{nc:v})}))};
+[["tsh","h"],["tsb","b"],["tst","x"]].forEach(z=>{$("#"+z[0]).oninput=e=>{const v=e.target.value,k=$("#tsec").value;debounced(()=>{const t=Object.assign({},eff(P[uid].th)),sec=Object.assign({},t.sec||{});sec[k]=Object.assign({},sec[k]||{},{[z[1]]:v});t.sec=sec;return up({th:t})})}});
+$("#tsec").onchange=fillSec;
+$("#tsr").onclick=()=>{const k=$("#tsec").value,t=Object.assign({},eff(P[uid].th)),sec=Object.assign({},t.sec||{});delete sec[k];t.sec=sec;up({th:t}).then(fillSec).catch(toast)};
+const r0=render;
+render=function(){if(!db){r0();return}
+if(!window.__me){$("#main").innerHTML="<div class='box in'>Cargando…</div>";return}
+authUid=window.__me.uid||null;if(!authUid){showLogin();return}
+groupsStart();
+if(!ready){$("#main").innerHTML="<div class='box in'>Cargando…</div>";return}
+if(!P[authUid]){$("#main").innerHTML="<div class='box in'>No encontramos tu perfil. <span class='lk' id='lo2'>Cerrar sesión</span></div>";const x=$("#lo2");if(x)x.onclick=logout;return}
+$(".srch").style.display="";uid=authUid;r0();post()};
+function post(){if(!P[uid])return;
+if(tab==="mail"&&curPeer){seenMap[uid+"|"+curPeer]=Date.now();saveSeen();const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight}
+const bl=P[uid].blocked||[],n=MS.filter(x=>x.to===uid&&!bl.includes(x.from)&&x.ts>(seenMap[uid+"|"+x.from]||0)).length;$('[data-tab="mail"]').textContent=n?"Mensajes ("+n+")":"Mensajes"}
+V.mail=()=>{const bl=P[uid].blocked||[],peers=[];MS.forEach(m=>{if(m.from!==uid&&m.to!==uid)return;const o=m.from===uid?m.to:m.from;if(P[o]&&!bl.includes(o)&&!peers.includes(o))peers.push(o)});
+const peer=(msgTo&&msgTo!==uid&&P[msgTo]&&!bl.includes(msgTo))?msgTo:(peers[0]||"");curPeer=peer;
+const unread=o=>MS.filter(m=>m.from===o&&m.to===uid&&m.ts>(seenMap[o]||0)).length;
+const opts=Object.keys(P).filter(id=>id!==uid&&!bl.includes(id)&&!(P[id].blocked||[]).includes(uid)&&!peers.includes(id));
+const list=peers.map(o=>{const L=MS.find(m=>(m.from===uid&&m.to===o)||(m.from===o&&m.to===uid)),u=o===peer?0:unread(o);return `<div data-peer='${esc(o)}' class='${o===peer?"sel":""}'><b>${esc(nm(o))}</b>${u?` <span class='bdg'>${u}</span>`:""}<br><small>${esc((L.from===uid?"Tú: ":"")+L.text.slice(0,28))}</small></div>`}).join("");
+let last="";const th=peer?MS.filter(m=>(m.from===uid&&m.to===peer)||(m.from===peer&&m.to===uid)).sort((a,b)=>a.ts-b.ts).map(m=>{const d=new Date(m.ts),ds=d.toLocaleDateString("es-CO"),sep=ds!==last?`<div class='dsep'>${esc(ds)}</div>`:"";last=ds;const me=m.from===uid;return sep+`<div class='bub ${me?"bme":"bhim"}'>${esc(m.text)}<br><small>${esc(d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}))}${me?` <span class='lk' style='color:#fdd' data-a='delmsg' data-id='${esc(m.id)}' title='Borrar para ambos'>✕</span>`:""}</small></div>`}).join(""):"<i>Elige una conversación o empieza una nueva.</i>";
+return `<div class='box c-pk'><h3>💬 Chat</h3><div class='in' style='padding:0;margin:6px'><div class='chat'><div class='cl'><div style='padding:6px'><select id='mnew' style='width:100%'><option value=''>＋ Nueva conversación…</option>${opts.map(id=>`<option value='${esc(id)}'>${esc(nm(id))}</option>`).join("")}</select></div>${list||"<div style='padding:6px'><small>Sin conversaciones todavía</small></div>"}</div><div class='thr'>${peer?`<div style='padding:6px;border-bottom:1px dotted #e34ea5'>Conversación con <b class='lk' data-go='${esc(peer)}'>${esc(nm(peer))}</b></div>`:""}<div id='msgs'>${th}</div>${peer?`<div style='padding:6px'><textarea id='mtx' rows='2' maxlength='600' style='width:100%' placeholder='Escribe un mensaje… (Enter envía, Shift+Enter salto de línea)'>${esc(draft)}</textarea><br><button class='b' data-a='chatsend'>Enviar</button></div>`:""}</div></div><p style='padding:0 8px'><small>Aviso: los mensajes no están cifrados de extremo a extremo. Solo los ven quien los envía y quien los recibe (o los miembros del grupo). No envíes contraseñas ni datos sensibles.</small></p></div></div>`};
+V.invite=()=>`<div class='box c-pu'><h3>ℹ Ayuda y privacidad</h3><div class='in'><p>Esta es una réplica de MySpace en línea: cada persona crea su usuario, edita su perfil, comenta, sube fotos, escribe en su blog y chatea con las demás.</p><p><b>Tu cuenta:</b> entras con tu nombre de usuario y tu contraseña. Para cambiar de cuenta pulsa «🔒 Salir». Si olvidas tu contraseña no hay forma de recuperarla.</p><p><b>Privacidad:</b> dentro de la página no existe ninguna cuenta de administradora: nadie puede entrar como tú, cambiar tu contraseña ni leer tus mensajes desde la aplicación. Tus mensajes solo los ven quien los envía y quien los recibe (o los miembros de un grupo). Aun así, los datos se guardan en un servidor sin cifrado de extremo a extremo: no envíes contraseñas ni datos sensibles. Tu contraseña se guarda cifrada (scrypt), nunca en texto legible.</p><p><b>Qué es público:</b> tu perfil, fotos, blog, amigos y comentarios los ven las demás personas con cuenta.</p><p><b>Invitar:</b> comparte este enlace con tus amigos:<br><input readonly value='${esc(location.origin)}' style='width:100%' onfocus='this.select()'></p></div></div><div class='box c-or'><h3>🔑 Mi cuenta</h3><div class='in'>Sesión de <b>${esc(nm(uid))}</b>.<br><input type='password' id='cp0' placeholder='Contraseña actual' autocomplete='current-password'><br><input type='password' id='cp1b' placeholder='Nueva contraseña (mín. 6)' autocomplete='new-password'> <input type='password' id='cp2b' placeholder='Repite la nueva' autocomplete='new-password'><br><button class='b' data-a='chpw'>Cambiar contraseña</button> <b id='cperr'></b></div></div><div class='box c-pk'><h3>🗑 Eliminar mi perfil</h3><div class='in'><p>Se borrarán tu perfil, tu contraseña, tus fotos, entradas de blog, música, comentarios y mensajes, y desapareces de las listas de amigos y favoritos de los demás. <b>No se puede deshacer.</b></p><input type='password' id='dpw' placeholder='Tu contraseña' autocomplete='current-password'><br><label><input type='checkbox' id='dck'> Entiendo que es definitivo</label><br><button class='b' data-a='delacct' style='color:#c00'>Eliminar mi perfil</button> <b id='delerr' style='color:#c00'></b></div></div>`;
+async function send(){const to=curPeer,tx=($("#mtx")||{value:""}).value.trim();if(!to)return toast("Elige con quién hablar");if(!tx)return;if((P[to].blocked||[]).includes(uid))return toast("No puedes enviar mensajes a este usuario");
+const bx=$("#mtx");if(bx){bx.value="";bx.blur()}
+await db.collection("msgs").doc(uidn()).set({from:uid,to,text:tx,ts:Date.now()});draft="";msgTo=to;setTimeout(()=>{const x=$("#mtx");if(x){x.value="";x.focus()}},80)}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-a],[data-peer]");if(!t)return;const a=t.dataset.a;
+try{if(t.dataset.peer){msgTo=t.dataset.peer;draft="";render();return}
+if(a==="login")await doLogin();else if(a==="mkuser")await mk();else if(a==="chatsend")await send();else if(a==="chpw")await chpw();else if(a==="delacct")await delAcct();
+else if(a==="chip"){await up({d:Object.assign({},P[uid].d,{[t.dataset.k2]:"—"})})}else if(a==="panel")panelFill();else if(a==="delacct")await delAcct();else if(a==="rstc")await rstc()}catch(x){toast(x)}});
+document.addEventListener("change",e=>{if(e.target.id==="mnew"&&e.target.value){msgTo=e.target.value;draft="";render()}});
+document.addEventListener("keydown",e=>{if(e.target.id==="mtx"&&e.key==="Enter"&&!e.shiftKey){e.preventDefault();send().catch(toast)}else if((e.target.id==="lp"||e.target.id==="lu")&&e.key==="Enter")doLogin().catch(toast);else if((e.target.id==="cp2"||e.target.id==="cp1"||e.target.id==="cn")&&e.key==="Enter")mk().catch(toast)});
+$("#out").onclick=logout;
+const SECDEF={nameC:"#2a3fd0",ban1:"#6a3fc4",ban2:"#b46ae6",hbl:"#e0872c",hfr:"#c9c53a",hco:"#e34ea5",hin:"#9a6fd8",ctb:"#e34ea5",ctt:"#d63aa5",cba:"#f9d3e6",cbb:"#fdeaf3"};
+Object.assign(DEFTH,SECDEF);Object.assign(BASE,SECDEF);
+const NM={tnm:"nameC",tb1:"ban1",tb2:"ban2",tsbl:"hbl",tsfr:"hfr",tsco:"hco",tsin:"hin",tctb:"ctb",tctt:"ctt",tcba:"cba",tcbb:"cbb"};
+Object.assign(MAP,NM);
+Object.entries(NM).forEach(([id,k])=>{$("#"+id).oninput=e=>debounced(()=>up({th:Object.assign({},eff(P[uid].th),{[k]:e.target.value})}))});
+const sec=(c,v)=>`.box.${c} h3{background:var(--${v},var(--hov,var(--hc,var(--head))))}.box.${c} .in{border-color:var(--${v},var(--hov,var(--hc,var(--line))))}`;
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:".sc{color:var(--nmc,#2a3fd0)}.ban{background:linear-gradient(135deg,var(--bn1,#6a3fc4),var(--bn2,#b46ae6))}"+sec("c-or","hbl")+sec("c-ye","hfr")+sec("c-pk","hco")+sec("c-pu","hin")+".ct{border-color:var(--ctb,#e34ea5)}.ct .row{color:var(--ctt,#d63aa5)}.ct .row:nth-child(4n+1){background:var(--cb1,#f9d3e6)}.ct .row:nth-child(4n+2){background:var(--cb2,#fdeaf3)}.ct .row:nth-child(4n+3){background:var(--cb3,#dcd3f5)}.ct .row:nth-child(4n+4){background:var(--cb4,#d3f0e4)}"}));
+const themeOrig=theme;
+theme=function(p){themeOrig(p);const t=eff(p.th),r=document.documentElement.style,d=DEFTH,set=(v,val,def)=>r.setProperty(v,val&&val!==def?hex(val):"");
+r.setProperty("--nmc",hex(t.nameC));r.setProperty("--bn1",hex(t.ban1));r.setProperty("--bn2",hex(t.ban2));
+set("--hbl",t.hbl,d.hbl);set("--hfr",t.hfr,d.hfr);set("--hco",t.hco,d.hco);set("--hin",t.hin,d.hin);
+r.setProperty("--ctb",hex(t.ctb));r.setProperty("--ctt",hex(t.ctt));
+const two=t.cba!==d.cba||t.cbb!==d.cbb;r.setProperty("--cb1",two?hex(t.cba):"");r.setProperty("--cb3",two?hex(t.cba):"");r.setProperty("--cb2",two?hex(t.cbb):"");r.setProperty("--cb4",two?hex(t.cbb):"")};
+async function rstc(){const nt=Object.assign({},eff(P[uid].th),SECDEF);await up({th:nt});Object.entries(MAP).forEach(([id,k])=>{const el=$("#"+id);if(el)el.value=nt[k]});toast("Colores restablecidos")}
+async function delAcct(){const pw=$("#dpw").value;if(!$("#dck").checked)return err("delerr","Marca la casilla para confirmar");if(!pw)return err("delerr","Escribe tu contraseña");
+const id=uid;try{await api("POST","/api/account/delete",{password:pw});Object.keys(seenMap).filter(k=>k.startsWith(id+"|")).forEach(k=>delete seenMap[k]);saveSeen();location.reload()}catch(x){err("delerr",x.message)}}
+const lum=c=>{const[r,g,b]=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));return .299*r+.587*g+.114*b};
+const fgc=c=>lum(c)>150?"#1a1a1a":"#ffffff";
+const mixc=(a,b,t)=>{const p=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),x=p(a),y=p(b);return "#"+x.map((v,i)=>Math.round(v*(1-t)+y[i]*t).toString(16).padStart(2,"0")).join("")};
+const NEWDEF={topBg:"#5fb7a9",navBg:"#c8449f",itl:"#c9523f",mqb:"#000000",mqf:"#00ff00",btnb:"#dddddd",plSkin:"classic",plMode:"skin",plBg:"#b8b8b8",plDisp:"#000000",plDfg:"#ffffff",plBtn:"#dddddd",plPos:"left",plSize:"normal",plLoop:"all",plShuf:"0",plVol:"80",plMin:"0"};
+Object.assign(DEFTH,NEWDEF);["topBg","navBg","itl","mqb","mqf","btnb","plSkin","plMode","plBg","plDisp","plDfg","plBtn"].forEach(k=>BASE[k]=NEWDEF[k]);
+const mkT=(n,[bg,bg2,ink,link,box,a,b,pat,eff,font,sk,dir],x)=>{PRE[n]=Object.assign({bg,bg2:bg2||bg,dir:bg2?(dir||"to bottom"):"none",ink,link,box,pat:pat||"none",eff:eff||"none",font:font||"Verdana",plSkin:sk||"classic",head:a,htx:fgc(a),hbl:a,hfr:b,hco:a,hin:b,nameC:link,ban1:a,ban2:b,ctb:a,ctt:mixc(a,"#000000",.2),cba:mixc(a,box,.78),cbb:mixc(b,box,.78),itl:a,topBg:b,navBg:a,mqb:ink,mqf:box,btnb:mixc(box,a,.3)},x||{})};
+mkT("emo",["#111111","","#f2f2f2","#ff4fa3","#1d1d1d","#d6006f","#5b2a86","stripes","stars","Trebuchet MS","neon"],{bd:"dashed"});
+mkT("ocean",["#0a4d8c","#47c5e8","#05243f","#0b3f9c","#d6f0fb","#1b8fc7","#0e5f9e","","","Verdana","glass"],{rad:"8"});
+mkT("sunset",["#ff7e5f","#6a3093","#2a0f2e","#8b1e6f","#ffe9d6","#d9487a","#ff8a3d","","petals","Verdana","chicle"],{rad:"10"});
+mkT("hacker",["#000000","","#33ff33","#66ffcc","#0a140a","#0a7a0a","#064006","","","Courier New","retro"]);
+mkT("gum",["#ffc2e2","#ffe6f5","#5a0040","#d6007f","#fff0f8","#ff4fa3","#ff85c0","","hearts","Comic Sans MS","chicle","135deg"],{rad:"14",bd:"dotted",cur:"heart"});
+mkT("forest",["#2f5d3a","#a8d5a2","#1b2d1b","#2b6b2b","#e4f1dc","#3f7d4a","#5c9a5c","","","Georgia","madera"],{rad:"6"});
+mkT("lavender",["#e6d9ff","#ffd9f2","#2d1b4e","#6a2fb5","#f5eeff","#9b6fd6","#c79ae8","","stars","Verdana","glass","135deg"],{rad:"12"});
+mkT("rose",["#ffe3e8","","#4a1a24","#c2185b","#fff5f6","#e57391","#f1a3b5","dots","petals","Georgia","chicle"],{rad:"10"});
+mkT("carbon",["#1c1f24","#3a4048","#e8eaed","#5ab0ff","#262a30","#3d6fa8","#2f5a8a","","","Trebuchet MS","glass"]);
+mkT("sport",["#0d3b66","#f95738","#10202e","#c2410c","#eaf1f8","#f95738","#0d3b66","","","Arial Black","classic","135deg"],{rad:"4"});
+mkT("night",["#0b1030","#2b1b5a","#e6e6ff","#9fb4ff","#171a40","#5b4bd6","#2b6cb0","stars","stars","Georgia","neon"]);
+mkT("tropical",["#00b3a4","#ffe66d","#073b3a","#00796b","#e6fffb","#ff6b6b","#00a896","","bubbles","Comic Sans MS","chicle"],{rad:"10"});
+mkT("autumn",["#8a4b1f","#e0a458","#3b1f0b","#a8431a","#fbeedc","#c2571a","#8a4b1f","","leaves","Georgia","madera"]);
+mkT("synth",["#1a0033","#ff2bd6","#ffe6ff","#00f0ff","#2a0a4a","#ff2bd6","#00c8ff","grid","stars","Courier New","neon"]);
+mkT("goth",["#0a0a0a","","#e8e8e8","#ff3b3b","#161616","#8b0000","#3a0a0a","skulls","","Georgia","neon"]);
+mkT("cotton",["#cfeaff","#ffd3ec","#33405a","#6a5acd","#ffffff","#8fc9ff","#ffb3da","clouds","bubbles","Comic Sans MS","glass","135deg"],{rad:"16"});
+mkT("sky",["#79c7ff","#e8f6ff","#0b3a5a","#0066cc","#ffffff","#3aa0f0","#7cc4ff","clouds","","Verdana","glass"]);
+mkT("mint",["#d8f5e6","","#12382a","#0b7a55","#f2fff8","#3cb98a","#8fdcb9","dots","","Verdana","classic"]);
+mkT("arcade",["#05050f","","#eaffea","#00ffd5","#0d0d2b","#ff3d00","#00e5ff","checkbig","bolts","Courier New","neon"]);
+mkT("sepia",["#e9dcc3","","#3b2a15","#7a4a12","#f6ecd6","#a07a45","#c9ab78","bricks","","Georgia","madera"]);
+mkT("urban",["#2b2b2b","#555555","#f0f0f0","#ff9f1c","#3a3a3a","#ff9f1c","#6b6b6b","bricks","","Arial Black","glass"]);
+mkT("sakura",["#fde4ec","#ffffff","#4a2030","#d6336c","#fff7fa","#f06595","#faa2c1","flowers","petals","Georgia","chicle"],{rad:"12"});
+mkT("fire",["#2b0a00","#ff6a00","#fff1d6","#ffb347","#3d1200","#ff4500","#ff8c00","","fire","Trebuchet MS","neon"]);
+mkT("party",["#fff3b0","#ffc4e1","#3a2a00","#7a2fd0","#fffdf0","#ff6fb1","#ffd23f","polka","confetti","Comic Sans MS","chicle"],{rad:"12"});
+const tile=ch=>c=>`url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><text x='8' y='28' font-size='24' opacity='.55'>${ch}</text><text x='36' y='58' font-size='18' opacity='.4'>${ch}</text></svg>`)}") 0 0/64px 64px,${c}`;
+Object.assign(PATX,{grid:c=>`linear-gradient(#0002 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,#0002 1px,transparent 1px) 0 0/24px 24px,${c}`,graph:c=>`linear-gradient(#0001 1px,transparent 1px) 0 0/12px 12px,linear-gradient(90deg,#0001 1px,transparent 1px) 0 0/12px 12px,linear-gradient(#0003 1px,transparent 1px) 0 0/60px 60px,linear-gradient(90deg,#0003 1px,transparent 1px) 0 0/60px 60px,${c}`,diag:c=>`repeating-linear-gradient(45deg,#0002 0 20px,transparent 20px 40px),${c}`,vstripes:c=>`repeating-linear-gradient(90deg,#0002 0 16px,transparent 16px 32px),${c}`,hstripes:c=>`repeating-linear-gradient(0deg,#0002 0 14px,transparent 14px 28px),${c}`,zigzag:c=>`linear-gradient(135deg,#0002 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(225deg,#0002 25%,transparent 25%) -20px 0/40px 40px,linear-gradient(315deg,#0002 25%,transparent 25%) 0 0/40px 40px,linear-gradient(45deg,#0002 25%,transparent 25%) 0 0/40px 40px,${c}`,diamonds:c=>`conic-gradient(from 45deg at 50% 50%,#0002 0 25%,transparent 0 50%,#0002 0 75%,transparent 0) 0 0/36px 36px,${c}`,plaid:c=>`repeating-linear-gradient(0deg,#0002 0 12px,transparent 12px 40px),repeating-linear-gradient(90deg,#0002 0 12px,transparent 12px 40px),${c}`,bricks:c=>`linear-gradient(#0003 2px,transparent 2px) 0 0/60px 24px,linear-gradient(90deg,#0003 2px,transparent 2px) 0 0/60px 24px,${c}`,checkbig:c=>`conic-gradient(#0002 25%,transparent 0 50%,#0002 0 75%,transparent 0) 0 0/60px 60px,${c}`,waves:c=>`radial-gradient(circle at 50% 100%,transparent 36%,#0002 37% 42%,transparent 43%) 0 0/48px 24px,${c}`,sunburst:c=>`repeating-conic-gradient(#0002 0 10deg,transparent 10deg 20deg),${c}`,dotsbig:c=>`radial-gradient(#0002 8px,transparent 9px) 0 0/40px 40px,${c}`,hearts:tile("💖"),stars:tile("⭐"),flowers:tile("🌸"),notes:tile("🎵"),skulls:tile("💀"),clouds:tile("☁️"),paws:tile("🐾")});
+const PATN={none:"Liso",polka:"Lunares pastel",dots:"Puntos",dotsbig:"Puntos grandes",stripes:"Rayas diagonales finas",diag:"Rayas diagonales anchas",vstripes:"Rayas verticales",hstripes:"Rayas horizontales",check:"Cuadros",checkbig:"Cuadros grandes",grid:"Cuadrícula",graph:"Papel milimetrado",plaid:"Tartán",bricks:"Ladrillos",zigzag:"Zigzag",diamonds:"Rombos",waves:"Olas",sunburst:"Rayos de sol",grad:"Degradado rosa",hearts:"Corazones",stars:"Estrellas",flowers:"Flores",notes:"Notas musicales",skulls:"Calaveras",clouds:"Nubes",paws:"Huellitas"};
+const EFX={none:"Ninguno",snow:"❄ Nieve",stars:"✨ Estrellas",hearts:"💖 Corazones",petals:"🌸 Pétalos",notes:"🎵 Notas",leaves:"🍂 Hojas",bubbles:"🫧 Burbujas",fire:"🔥 Fuego",confetti:"🎉 Confeti",bolts:"⚡ Rayos"};
+const SYM={snow:"❄",stars:"✨",hearts:"💖",petals:"🌸",notes:"🎵",leaves:"🍂",bubbles:"🫧",fire:"🔥",confetti:"🎉",bolts:"⚡"};
+const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#tpat").innerHTML=opt(PATN);$("#teff").innerHTML=opt(EFX);
+fx=function(e){if(e===feff)return;feff=e;const el=$("#fx");el.innerHTML="";const S=SYM[e];if(!S)return;for(let i=0;i<20;i++){const s=document.createElement("span");s.textContent=S;s.style.cssText=`left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:${-Math.random()*10}s;font-size:${12+Math.random()*14}px`;el.appendChild(s)}};
+const NM2={tbar:"topBg",tnav:"navBg",tit:"itl",tmqb:"mqb",tmqf:"mqf",tbtn:"btnb",tplsk:"plSkin",tplmode:"plMode",tplbg:"plBg",tpldisp:"plDisp",tpldfg:"plDfg",tplbtn:"plBtn",tplpos:"plPos",tplsize:"plSize",tpllp:"plLoop",tplsh:"plShuf",tplvol:"plVol",tplmin:"plMin"};
+Object.assign(MAP,NM2);
+Object.entries(NM2).forEach(([id,k])=>{$("#"+id).oninput=e=>debounced(()=>up({th:Object.assign({},eff(P[uid].th),{[k]:e.target.value})}))});
+const SK={classic:"--pbg:linear-gradient(#f0f0f0,#b8b8b8);--pfg:#000;--pdisp:#000;--pdfg:#fff;--pbtn:#ddd;--pbd:#777;--psh:none",neon:"--pbg:#0b0b14;--pfg:#ff2bd6;--pdisp:#000;--pdfg:#39ff14;--pbtn:#1a1a2e;--pbd:#ff2bd6;--psh:0 0 12px #ff2bd6",chicle:"--pbg:linear-gradient(#ffd1e8,#ff8cc6);--pfg:#7a0044;--pdisp:#fff0f8;--pdfg:#c2185b;--pbtn:#ff4fa3;--pbd:#c2185b;--psh:none",glass:"--pbg:rgba(20,20,35,.6);--pfg:#fff;--pdisp:rgba(0,0,0,.45);--pdfg:#fff;--pbtn:rgba(255,255,255,.22);--pbd:rgba(255,255,255,.4);--psh:0 4px 14px #0006",retro:"--pbg:#1b2a1b;--pfg:#5dff5d;--pdisp:#031003;--pdfg:#5dff5d;--pbtn:#2e472e;--pbd:#5dff5d;--psh:none",madera:"--pbg:linear-gradient(#a0672f,#6b4220);--pfg:#ffe2b0;--pdisp:#2b1a0a;--pdfg:#ffd27f;--pbtn:#c68642;--pbd:#3d2410;--psh:none"};
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:Object.entries(SK).map(([k,v])=>`#player.sk-${k}{${v}}`).join("")+
+".top{background:var(--topbg,#5fb7a9);color:var(--topfg,#fff)}.top .logo b{color:var(--topfg,#fff)}.srch{background:var(--topbg,#5fb7a9)}.nav{background:var(--navbg,#c8449f)}.nav button,.nav button.on{color:var(--navfg,#fff)}.nav button{border-left-color:var(--navfg,#fff)}.it td:first-child{background:var(--itl,#c9523f);color:var(--itlt,#fff)}.mq{background:var(--mqb,#000);color:var(--mqf,#0f0)}button.b{background:var(--btnb,#ddd);color:var(--btnf,#000)}.cmr{border-color:var(--hco,#e34ea5)}.cmr>div:first-child{border-right-color:var(--hco,#e34ea5)!important}.cl,.cl>div[data-peer],.thr>div:first-child{border-color:var(--hco,#e34ea5)}.bme{background:var(--hco,#c8449f);color:var(--hcot,#fff)}"+
+"#player{background:var(--pbg);color:var(--pfg);border:1px solid var(--pbd);box-shadow:var(--psh);border-radius:6px;padding:6px;min-width:230px}#player.sz-big{min-width:330px;font-size:13px}#player.pos-center{left:50%;transform:translateX(-50%)}#player.pos-right{left:auto;right:8px}#pdisp{background:var(--pdisp);color:var(--pdfg);padding:3px 6px;display:flex;justify-content:space-between;gap:8px;font:11px monospace}#player #pt{background:none;color:inherit;padding:0;margin:0;display:inline-block;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pseek{width:100%;margin:5px 0 0}#pctl{display:flex;gap:3px;align-items:center;margin-top:4px;flex-wrap:wrap}#pctl button{background:var(--pbtn);color:var(--pfg);border:1px solid var(--pbd);border-radius:3px;cursor:pointer;font-size:12px;padding:1px 6px}#pctl button.on{outline:2px solid var(--pdfg)}#pvol{width:70px}#player.sz-compact #pseek,#player.sz-compact #pvol{display:none}#player.min #pseek,#player.min #pvol,#player.min #psh,#player.min #plp,#player.min #pp,#player.min #pn{display:none}"}));
+let plMin=null;
+function applyPl(t){const el=$("#player");if(!el)return;if(plMin===null)plMin=t.plMin==="1";const ok=(v,a,d)=>a.includes(v)?v:d;
+el.className="sk-"+ok(t.plSkin,Object.keys(SK),"classic")+" pos-"+ok(t.plPos,["left","center","right"],"left")+" sz-"+ok(t.plSize,["compact","normal","big"],"normal")+(plMin?" min":"");
+["--pbg","--pdisp","--pdfg","--pbtn","--pfg"].forEach(v=>el.style.removeProperty(v));
+if(t.plMode==="custom"){el.style.setProperty("--pbg",hex(t.plBg));el.style.setProperty("--pdisp",hex(t.plDisp));el.style.setProperty("--pdfg",hex(t.plDfg));el.style.setProperty("--pbtn",hex(t.plBtn));el.style.setProperty("--pfg",fgc(hex(t.plBg)))}}
+player=function(p){const T=(p.tracks||[]).filter(x=>/^[0-9a-f]{32}$/.test(x.id||"")),sig=cur+"|"+T.map(x=>x.id).join(),el=$("#player");if(sig===psig)return;psig=sig;plMin=null;
+if(!T.length){el.style.display="none";el.innerHTML="";return}
+el.style.display="block";el.innerHTML='<div id="pdisp"><span id="pt"></span><span id="ptm">0:00 / 0:00</span></div><input type="range" id="pseek" min="0" max="1000" value="0" aria-label="Progreso"><div id="pctl"><button id="pp" title="Anterior">⏮</button><button id="ppl" title="Reproducir o pausar">▶</button><button id="pn" title="Siguiente">⏭</button><button id="psh" title="Aleatorio">🔀</button><button id="plp" title="Repetir">🔁</button><input type="range" id="pvol" min="0" max="100" aria-label="Volumen"><button id="pmin" title="Minimizar">▁</button></div><audio id="au"></audio>';
+applyPl(eff(p.th));
+const au=$("#au"),cf=eff((P[cur]||p).th);let i=0,sh=cf.plShuf==="1",lp=cf.plLoop,seeking=false;
+au.volume=Math.min(1,Math.max(0,(+cf.plVol)/100||.8));$("#pvol").value=Math.round(au.volume*100);
+const fmt=s=>isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00";
+const mark=()=>{$("#psh").classList.toggle("on",sh);$("#plp").textContent=lp==="one"?"🔂":"🔁";$("#plp").classList.toggle("on",lp!=="off")};
+const set=(n,play)=>{i=(n+T.length)%T.length;au.src=blobUrl(T[i].id);$("#pt").textContent="♫ "+T[i].t+" ("+(i+1)+"/"+T.length+")";if(play)au.play().catch(()=>{})};
+const next=d=>{if(sh&&T.length>1){let k;do{k=Math.floor(Math.random()*T.length)}while(k===i);set(k,true)}else set(i+d,true)};
+set(0,false);mark();
+au.onended=()=>{if(lp==="one"){au.currentTime=0;au.play().catch(()=>{})}else if(lp==="off"&&!sh&&i===T.length-1){$("#ppl").textContent="▶"}else next(1)};
+au.ontimeupdate=()=>{$("#ptm").textContent=fmt(au.currentTime)+" / "+fmt(au.duration);if(!seeking)$("#pseek").value=au.duration?Math.round(au.currentTime/au.duration*1000):0};
+au.onplay=()=>$("#ppl").textContent="⏸";au.onpause=()=>$("#ppl").textContent="▶";
+$("#ppl").onclick=()=>au.paused?au.play().catch(()=>{}):au.pause();
+$("#pp").onclick=()=>next(-1);$("#pn").onclick=()=>next(1);
+$("#psh").onclick=()=>{sh=!sh;mark()};$("#plp").onclick=()=>{lp=lp==="all"?"one":lp==="one"?"off":"all";mark()};
+$("#pseek").oninput=e=>{seeking=true;if(au.duration)au.currentTime=au.duration*e.target.value/1000;setTimeout(()=>seeking=false,250)};
+$("#pvol").oninput=e=>au.volume=e.target.value/100;
+$("#pmin").onclick=()=>{plMin=!plMin;el.classList.toggle("min",plMin)}};
+const theme2=theme;
+theme=function(p){theme2(p);const t=eff(p.th),r=document.documentElement.style;
+r.setProperty("--topbg",hex(t.topBg));r.setProperty("--topfg",fgc(hex(t.topBg)));r.setProperty("--navbg",hex(t.navBg));r.setProperty("--navfg",fgc(hex(t.navBg)));
+r.setProperty("--itl",hex(t.itl));r.setProperty("--itlt",fgc(hex(t.itl)));r.setProperty("--mqb",hex(t.mqb));r.setProperty("--mqf",hex(t.mqf));r.setProperty("--btnb",hex(t.btnb));r.setProperty("--btnf",fgc(hex(t.btnb)));r.setProperty("--hcot",fgc(hex(t.hco)));
+if(!/^[0-9a-f]{32}$/.test(t.bgimg||"")){const gr=t.dir&&t.dir!=="none",g=gr?(t.dir==="radial"?`radial-gradient(circle,${hex(t.bg)},${hex(t.bg2)})`:`linear-gradient(${["to bottom","to right","135deg","45deg"].includes(t.dir)?t.dir:"to bottom"},${hex(t.bg)},${hex(t.bg2)})`)+" fixed":hex(t.bg);document.body.style.background=pat(t.pat,g)}
+applyPl(t)};
+let GR=[],grpForm=false;
+let groupsSub=false;
+function groupsStart(){if(groupsSub||!db)return;groupsSub=true;db.collection("groups").onSnapshot(s=>{GR=s.docs.map(d=>Object.assign({id:d.id},d.data()));render()})}
+V.friends=(p,mine)=>{const L=(p.friends||[]).map((f,i)=>[f,i]).filter(([f])=>P[f]);return `<div class='box c-ye'><h3>👥 Amigos de ${esc(p.name)} (${L.length}/100)</h3><div class='in'><div class='grid'>${L.map(([f,i])=>`<div class='f'><b class='lk' data-go='${esc(f)}' style='font-size:11px'>${esc(nm(f))}</b>${av(f)}${mine?`<div><span class='lk' data-a='ftop' data-i='${i}'>⬆ Top</span> <span class='lk' style='color:red' data-a='unfriend' data-id='${esc(f)}'>Eliminar</span></div>`:""}</div>`).join("")||"<i>Aún sin amigos.</i>"}</div></div></div>`};
+const isG=k=>!!k&&k.startsWith("g:"),gOf=k=>GR.find(g=>"g:"+g.id===k&&(g.members||[]).includes(uid));
+V.mail=()=>{const bl=P[uid].blocked||[],convs=[],dm={};
+const add=(key,name,ms,ts)=>convs.push({key,name,ts,u:ms.filter(m=>m.from!==uid&&m.ts>(seenMap[uid+"|"+key]||0)).length,last:ms[ms.length-1]});
+MS.forEach(m=>{if(m.g||(m.from!==uid&&m.to!==uid))return;const o=m.from===uid?m.to:m.from;if(!P[o]||bl.includes(o))return;(dm[o]=dm[o]||[]).push(m)});
+Object.keys(dm).forEach(o=>{const ms=dm[o].sort((a,b)=>a.ts-b.ts);add(o,nm(o),ms,ms[ms.length-1].ts)});
+GR.filter(g=>(g.members||[]).includes(uid)).forEach(g=>{const ms=MS.filter(m=>m.g===g.id&&!bl.includes(m.from)).sort((a,b)=>a.ts-b.ts);add("g:"+g.id,"👥 "+g.name,ms,ms.length?ms[ms.length-1].ts:(g.ts||0))});
+convs.sort((a,b)=>b.ts-a.ts);
+const valid=k=>k&&k!==uid&&(isG(k)?!!gOf(k):(P[k]&&!bl.includes(k)));let peer=valid(msgTo)?msgTo:(convs[0]?convs[0].key:"");curPeer=peer;
+const opts=Object.keys(P).filter(id=>id!==uid&&!bl.includes(id)&&!(P[id].blocked||[]).includes(uid)&&!dm[id]);
+const list=convs.map(c=>`<div data-peer='${esc(c.key)}' class='${c.key===peer?"sel":""}'><b>${esc(c.name)}</b>${c.u&&c.key!==peer?` <span class='bdg'>${c.u}</span>`:""}<br><small>${c.last?esc((c.last.from===uid?"Tú: ":(isG(c.key)?nm(c.last.from)+": ":""))+c.last.text.slice(0,26)):"Sin mensajes"}</small></div>`).join("");
+const G=isG(peer)?gOf(peer):null,own=G&&G.owner===uid;
+const ms=peer?(G?MS.filter(m=>m.g===G.id&&!bl.includes(m.from)):MS.filter(m=>!m.g&&((m.from===uid&&m.to===peer)||(m.from===peer&&m.to===uid)))).sort((a,b)=>a.ts-b.ts):[];
+let last="";const th=peer?ms.map(m=>{const d=new Date(m.ts),ds=d.toLocaleDateString("es-CO"),sep=ds!==last?`<div class='dsep'>${esc(ds)}</div>`:"";last=ds;const me=m.from===uid;return sep+`<div class='bub ${me?"bme":"bhim"}'>${G&&!me?`<b style='font-size:11px'>${esc(nm(m.from))}</b><br>`:""}${esc(m.text)}<br><small>${esc(d.toLocaleTimeString("es-CO",{hour:"2-digit",minute:"2-digit"}))}${me?` <span class='lk' style='color:#fdd' data-a='delmsg' data-id='${esc(m.id)}' title='Borrar para todos'>✕</span>`:""}</small></div>`}).join("")||"<i>Todavía no hay mensajes.</i>":"<i>Elige una conversación, empieza una nueva o crea un grupo.</i>";
+const gopts=G?Object.keys(P).filter(id=>!(G.members||[]).includes(id)&&!bl.includes(id)).map(id=>`<option value='${esc(id)}'>${esc(nm(id))}</option>`).join(""):"";
+const gh=G?`<div style='padding:6px;border-bottom:1px dotted var(--hco,#e34ea5)'><b>👥 ${esc(G.name)}</b> · ${(G.members||[]).length} miembros<details><summary class='lk'>Miembros y opciones</summary><p>${(G.members||[]).map(id=>`${esc(nm(id))}${id===G.owner?" 👑":""}${own&&id!==uid?` <span class='lk' style='color:red' data-a='grprm' data-id='${esc(id)}'>✕</span>`:""}`).join(", ")}</p>${own?`<p><select id='gadd'><option value=''>＋ Agregar miembro…</option>${gopts}</select> <button class='b' data-a='grpadd'>Agregar</button></p><p><input id='gren' value='${esc(G.name)}' maxlength='40'> <button class='b' data-a='grpren'>Renombrar</button></p>`:""}<p><span class='lk' data-a='grpleave'>Salir del grupo</span>${own?` · <span class='lk' style='color:red' data-a='grpdel'>Eliminar grupo</span>`:""}</p></details></div>`:(peer?`<div style='padding:6px;border-bottom:1px dotted var(--hco,#e34ea5)'>Conversación con <b class='lk' data-go='${esc(peer)}'>${esc(nm(peer))}</b></div>`:"");
+const form=grpForm?`<div class='in' style='margin:6px'><b>＋ Nuevo grupo</b><br><input id='gname' maxlength='40' placeholder='Nombre del grupo'><br><small>Miembros:</small><br>${Object.keys(P).filter(id=>id!==uid&&!bl.includes(id)).map(id=>`<label style='display:inline-block;margin-right:8px'><input type='checkbox' class='gmem' value='${esc(id)}'> ${esc(nm(id))}</label>`).join("")||"<i>No hay otros usuarios.</i>"}<br><button class='b' data-a='grpcreate'>Crear grupo</button> <button class='b' data-a='newgrp'>Cancelar</button> <b id='gerr' style='color:#c00'></b></div>`:"";
+return `<div class='box c-pk'><h3>💬 Chat</h3>${form}<div class='in' style='padding:0;margin:6px'><div class='chat'><div class='cl'><div style='padding:6px'><select id='mnew' style='width:100%'><option value=''>＋ Nueva conversación…</option>${opts.map(id=>`<option value='${esc(id)}'>${esc(nm(id))}</option>`).join("")}</select><button class='b' data-a='newgrp' style='margin-top:4px;width:100%'>＋ Nuevo grupo</button></div>${list||"<div style='padding:6px'><small>Sin conversaciones todavía</small></div>"}</div><div class='thr'>${gh}<div id='msgs'>${th}</div>${peer?`<div style='padding:6px'><textarea id='mtx' rows='2' maxlength='600' style='width:100%' placeholder='Escribe un mensaje… (Enter envía, Shift+Enter salto de línea)'>${esc(draft)}</textarea><br><button class='b' data-a='chatsend'>Enviar</button></div>`:""}</div></div><p style='padding:0 8px'><small>Aviso: los mensajes no están cifrados de extremo a extremo. Solo los ven quien los envía y quien los recibe (o los miembros del grupo). No envíes contraseñas ni datos sensibles.</small></p></div></div>`};
+send=async function(){const to=curPeer,bx=$("#mtx"),tx=bx?bx.value.trim():"";if(!to)return toast("Elige una conversación");if(!tx)return;
+if(isG(to)){const g=gOf(to);if(!g)return toast("Ya no estás en este grupo");bx.value="";bx.blur();await db.collection("msgs").doc(uidn()).set({from:uid,g:g.id,text:tx,ts:Date.now()})}
+else{if((P[to].blocked||[]).includes(uid))return toast("No puedes enviar mensajes a este usuario");bx.value="";bx.blur();await db.collection("msgs").doc(uidn()).set({from:uid,to,text:tx,ts:Date.now()})}
+draft="";msgTo=to;setTimeout(()=>{const x=$("#mtx");if(x){x.value="";x.focus()}},80)};
+post=function(){if(!P[uid])return;
+if(tab==="mail"&&curPeer){seenMap[uid+"|"+curPeer]=Date.now();saveSeen();const m=$("#msgs");if(m)m.scrollTop=m.scrollHeight}
+const bl=P[uid].blocked||[],myG=GR.filter(g=>(g.members||[]).includes(uid)).map(g=>g.id);
+const n=MS.filter(x=>x.from!==uid&&!bl.includes(x.from)&&(x.g?myG.includes(x.g)&&x.ts>(seenMap[uid+"|g:"+x.g]||0):(x.to===uid&&x.ts>(seenMap[uid+"|"+x.from]||0)))).length;
+$('[data-tab="mail"]').textContent=n?"Mensajes ("+n+")":"Mensajes"};
+async function gUpd(g,o){await db.doc("groups/"+g.id).update(o)}
+async function gDel(g){const ops=[db.doc("groups/"+g.id).delete()];MS.filter(m=>m.g===g.id).forEach(m=>ops.push(db.doc("msgs/"+m.id).delete()));await Promise.all(ops);if(msgTo==="g:"+g.id)msgTo=""}
+document.addEventListener("click",async e=>{const t=e.target.closest("[data-a]");if(!t)return;const a=t.dataset.a,id=t.dataset.id;
+try{
+if(a==="ftop"){const f=P[uid].friends||[],i=+t.dataset.i;await up({friends:[f[i]].concat(f.filter((_,k)=>k!==i))})}
+else if(a==="newgrp"){grpForm=!grpForm;render()}
+else if(a==="grpcreate"){const n=$("#gname").value.trim(),mem=[...document.querySelectorAll(".gmem:checked")].map(x=>x.value);if(!n)return err("gerr","Ponle un nombre al grupo");if(!mem.length)return err("gerr","Elige al menos un miembro");if(mem.length>49)return err("gerr","Máximo 50 miembros");
+const gid=uidn();await db.doc("groups/"+gid).set({name:n,owner:uid,members:[uid].concat(mem),ts:Date.now()});msgTo="g:"+gid;grpForm=false;render()}
+else if(a==="grpadd"){const g=gOf(curPeer),v=$("#gadd").value;if(!g||!v)return;if((g.members||[]).length>=50)return toast("Máximo 50 miembros");await gUpd(g,{members:g.members.concat(v)})}
+else if(a==="grprm"){const g=gOf(curPeer);if(g&&g.owner===uid)await gUpd(g,{members:g.members.filter(x=>x!==id)})}
+else if(a==="grpren"){const g=gOf(curPeer),n=$("#gren").value.trim();if(g&&n)await gUpd(g,{name:n})}
+else if(a==="grpleave"){const g=gOf(curPeer);if(!g)return;const mem=g.members.filter(x=>x!==uid);if(!mem.length)await gDel(g);else await gUpd(g,{members:mem,owner:g.owner===uid?mem[0]:g.owner});msgTo=""}
+else if(a==="grpdel"){const g=gOf(curPeer);if(g&&g.owner===uid)await gDel(g)}
+}catch(x){toast(x)}});
+Object.assign(THN,{capilla:"Capilla emo",vitral:"Vitral",angel:"Ángel 2004",rosario:"Rosario rosa",scene:"Cruz scene",catedral:"Catedral gótica",colegio:"Colegio de uniforme",rosamistica:"Rosa mística",cruzneon:"Cruz neón"});
+const REL=["capilla","vitral","angel","rosario","scene","catedral","colegio","rosamistica","cruzneon"];
+mkT("capilla",["#120808","#3a0d12","#f3e6e6","#ff5a6e","#1c0f10","#8b1a2b","#4a1d2e","cross","candles","Georgia","oro"],{bd:"dashed"});
+mkT("vitral",["#1b1040","#7a2a8c","#fff3e0","#ffd166","#241650","#c0392b","#2c6bb5","vitral","stars","Georgia","vitral"],{rad:"6"});
+mkT("angel",["#dcecff","#ffffff","#2b3a55","#4a6fd0","#ffffff","#9ec5f0","#cfd8ea","angels","angels","Comic Sans MS","glass"],{rad:"14"});
+mkT("rosario",["#ffd0e4","#fff0f7","#5a1a3a","#c2185b","#fff6fa","#e0679a","#b0568a","bhearts","roses","Georgia","chicle","135deg"],{rad:"12",cur:"heart"});
+mkT("scene",["#0d0d0d","#2a0a33","#ffffff","#00f0ff","#161616","#ff2bd6","#39ff14","stripes","crosses","Trebuchet MS","neon"],{bd:"dashed"});
+mkT("catedral",["#2a2a30","#4a4a55","#ece6d8","#e0b84a","#33333a","#b08d2a","#6b2230","arches","candles","Georgia","oro"]);
+mkT("colegio",["#f5efe2","#ffffff","#3a2e1f","#8a5a12","#fffaf0","#c9a227","#8c3b3b","plaid","doves","Georgia","classic","to bottom"],{rad:"4"});
+mkT("rosamistica",["#3b0a14","#7a1426","#ffe9ec","#ff8fa3","#4a111c","#b3203a","#6f1d2f","roses","roses","Georgia","madera"]);
+mkT("cruzneon",["#050510","#1a0840","#eaeaff","#7cf3ff","#0c0c24","#7c4dff","#00e5ff","cross","stars","Courier New","neon"]);
+Object.assign(PATX,{cross:tile("✝️"),candles:tile("🕯️"),roses:tile("🌹"),angels:tile("😇"),doves:tile("🕊️"),church:tile("⛪"),bhearts:tile("🖤"),vitral:c=>`linear-gradient(#000b 3px,transparent 3px) 0 0/48px 48px,linear-gradient(90deg,#000b 3px,transparent 3px) 0 0/48px 48px,conic-gradient(#c0392b88 0 25%,#2c6bb588 0 50%,#ffd16688 0 75%,#2e8b5788 0) 0 0/48px 48px,${c}`,arches:c=>`radial-gradient(40px 60px at 50% 100%,transparent 60%,#0004 61% 67%,transparent 68%) 0 0/80px 60px,${c}`});
+Object.assign(PATN,{cross:"Cruces",candles:"Velas",roses:"Rosas",angels:"Angelitos",doves:"Palomas",church:"Iglesias",bhearts:"Corazones negros",vitral:"Vitral",arches:"Arcos góticos"});
+$("#tpat").innerHTML=opt(PATN);
+Object.assign(EFX,{candles:"🕯 Velas",angels:"😇 Angelitos",doves:"🕊 Palomas",crosses:"✝ Cruces",roses:"🌹 Rosas"});
+Object.assign(SYM,{candles:"🕯️",angels:"😇",doves:"🕊️",crosses:"✝️",roses:"🌹"});
+$("#teff").innerHTML=opt(EFX);
+Object.assign(SK,{vitral:"--pbg:linear-gradient(135deg,#7a2a8c,#2c6bb5,#c0392b);--pfg:#fff;--pdisp:rgba(0,0,0,.5);--pdfg:#ffd166;--pbtn:rgba(255,255,255,.25);--pbd:#ffd166;--psh:0 0 10px #ffd16688",oro:"--pbg:linear-gradient(#e8c766,#a8842b);--pfg:#2b1c00;--pdisp:#2b1c00;--pdfg:#ffe9a8;--pbtn:#f3d98a;--pbd:#6b4e0a;--psh:none"});
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"#player.sk-vitral{"+SK.vitral+"}#player.sk-oro{"+SK.oro+"}"}));
+$("#tplsk").insertAdjacentHTML("beforeend",'<option value="vitral">Vitral</option><option value="oro">Oro</option>');
+["✝️","🕯️","😇","🕊️","⛪","🖤","🌹"].forEach(x=>{STK.f.push(x);STK.m.push(x);STK.o.push(x)});
+["Banda emo favorita","Nick de MSN","Mi santo favorito"].forEach(k=>["f","m","o"].forEach(g=>CHIPS[g].push(k)));
+buildPre=function(){const g=(P[uid]&&P[uid].gender)||"o",s=SUG[g],o=k=>`<option value="${k}">${THN[k]}</option>`;
+$("#tpre").innerHTML=`<option value="">— elegir un tema —</option><optgroup label="Sugeridos para ti">${s.map(o).join("")}</optgroup><optgroup label="✝ Aesthetic católico + 2004">${REL.map(o).join("")}</optgroup><optgroup label="Más temas">${Object.keys(THN).filter(k=>!s.includes(k)&&!REL.includes(k)).map(o).join("")}</optgroup>`};
+document.head.appendChild(Object.assign(document.createElement("style"),{textContent:"#panel{color:#111}#panel label,#panel b{color:#111}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #panel,:root:not([data-theme=light]) #panel label,:root:not([data-theme=light]) #panel b{color:#eee}}"}));
+document.addEventListener("click",async e=>{const t=e.target.closest('[data-a="unfriend"]');if(!t)return;const id=t.dataset.id,f=(P[uid].friends||[]);if(!f.includes(id))return;
+try{await up({friends:f.filter(x=>x!==id)});toast("Eliminaste a "+nm(id)+" de tus amigos. Puedes volver a agregarlo cuando quieras.")}catch(x){toast(x)}});
+document.querySelector('[data-tab="invite"]').textContent="Ayuda";
+render();
+})();
+</script>
+</body>
+</html>
